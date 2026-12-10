@@ -4,7 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OlipeStore – Contas e frutas de Blox Fruits</title>
-<link rel="icon" type="image/png" href="logo.png"><link rel="apple-touch-icon" href="logo.png"><meta name="theme-color" content="#020a0d">
+<meta name="description" content="Contas e frutas de Blox Fruits com pagamento por Pix, entrega em até 24 horas e atendimento pelo chat todos os dias, das 6h à meia-noite.">
+<link rel="canonical" href="https://olipestore.vercel.app/">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="OlipeStore">
+<meta property="og:url" content="https://olipestore.vercel.app/">
+<meta property="og:title" content="OlipeStore – Contas e frutas de Blox Fruits">
+<meta property="og:description" content="Contas e frutas de Blox Fruits com pagamento por Pix, entrega em até 24 horas e atendimento pelo chat todos os dias, das 6h à meia-noite.">
+<meta property="og:image" content="https://olipestore.vercel.app/og-image.jpg?v=6a89c784"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo da OlipeStore e o texto: contas e frutas de Blox Fruits prontas para jogar">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://olipestore.vercel.app/og-image.jpg?v=6a89c784">
+<link rel="icon" type="image/png" href="logo.png"><link rel="apple-touch-icon" href="logo.png"><meta name="theme-color" content="#060d1f">
+<link rel="preconnect" href="https://wchogaofyqheurhnswah.supabase.co" crossorigin><link rel="preconnect" href="https://wchogaofyqheurhnswah.supabase.co">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
@@ -799,6 +809,22 @@ function msgWho(m, mine){
   const label = mine ? "Você" : pr?.role ? esc(m.sender_name || "Equipe") + (pr.name && pr.name !== m.sender_name ? " · " + esc(pr.name) : "") : esc(nm);
   return `<span class="pl" onclick="openProfile('${m.sender}')" title="Ver perfil">${avatar(mine ? me.avatar : pr?.avatar_url, nm, 20)}${label}</span>${tagsH(mine ? me.tags : pr?.tags)}`;
 }
+// Foto do anúncio: até 1200 px no lado maior, em WebP (leve e mantém o fundo transparente das frutas).
+// Se o navegador não gerar WebP, ou se a versão nova ficar maior, envia a foto original.
+function toProductBlob(file, max = 1200){
+  return new Promise(res => {
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type)) return res(file);
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement("canvas");
+      c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+      c.toBlob(b => res(b && b.type === "image/webp" && b.size < file.size ? b : file), "image/webp", .86);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); res(file); };
+    img.src = url;
+  });
+}
 function toAvatarBlob(file, size = 320){
   return new Promise((res, rej) => {
     const url = URL.createObjectURL(file), img = new Image();
@@ -1020,9 +1046,20 @@ async function adminGaps(){
 async function delGap(id){ const { error } = await sb.from("support_gaps").delete().eq("id", id); if (error) toast(error.message); adminGaps(); }
 async function clearGaps(){ if (!confirm("Apagar todas?")) return; const { error } = await sb.from("support_gaps").delete().gt("id", 0); if (error) toast(error.message); adminGaps(); }
 
+// Vitrine da última visita guardada no aparelho (7 dias): aparece na hora e é trocada assim que os produtos novos chegam
+const VC_KEY = "olipe_vitrine_v1";
+function vitrineSalva(){ try { const c = JSON.parse(localStorage.getItem(VC_KEY) || "null"); if (c && Array.isArray(c.p) && c.p.length && Date.now() - c.t < 7 * 864e5) return c; } catch (e) {} return null; }
+function salvarVitrine(){ try { localStorage.setItem(VC_KEY, JSON.stringify({t:Date.now(), p:products, r:rv})); } catch (e) {} }
+let productsReady = null;
 async function init(){
   gateRules();
-  if (view === "home" && !$("#app").firstElementChild) homeSkeleton(); // cards "fantasma" até os produtos chegarem
+  if (view === "home" && !$("#app").firstElementChild){
+    const c = vitrineSalva();
+    // desenha logo depois que o script inteiro carregar (antes da 1ª pintura), quando tudo que os cards usam já existe
+    if (c){ products = c.p; rv = c.r || {}; queueMicrotask(() => { if (view === "home") home(); }); }
+    else homeSkeleton(); // sem visita anterior: cards "fantasma" até os produtos chegarem
+  }
+  productsReady = loadProducts().catch(e => console.error(e));
   // Não chamar o Supabase direto dentro do listener (trava o login salvo); por isso o setTimeout.
   sb.auth.onAuthStateChange((event, s) => { if (["SIGNED_IN","SIGNED_OUT","USER_UPDATED"].includes(event)) setTimeout(() => setUser(s?.user), 0); });
   let u = null;
@@ -1040,7 +1077,7 @@ async function setUser(u){
       if (!me.name) me.name = user.email.split("@")[0];
       await loadMyTags(); claimRef();
     }
-    await loadProducts();
+    if (productsReady){ await productsReady; productsReady = null; } else await loadProducts();
     await loadMyOrders();
   } catch (e) { console.error(e); }
   if (!user && ["orders","admin","profile","settings","wallet"].includes(view)) view = "home";
@@ -1059,6 +1096,7 @@ async function loadProducts(){
   if (error) console.error(error);
   products = (data || []).map(p => ({...p, title:String(p.title ?? "").replace(/[\s\-–—]+$/, ""), images:p.images || [], stock:p.stock ?? 1, category:p.category || "Contas", featured:!!p.featured && (!p.featured_until || new Date(p.featured_until) > new Date())}));
   rv = {}; (r || []).forEach(x => (rv[x.product_id] ??= []).push(x.stars));
+  if (!error) salvarVitrine();
 }
 
 function render(){
@@ -1085,16 +1123,20 @@ function homeSkeleton(){
   $("#app").innerHTML = heroH() + `<section style="margin-bottom:22px" aria-busy="true" aria-label="Carregando produtos"><span class="sk sk-h2"></span><div class="grid">${skelH(4)}</div></section>`;
 }
 function home(){
+  eagerLeft = 4;
   const rec = recommendFor(), app = $("#app");
   const rest = `${featuredH()}
   ${rec.length ? `<section style="margin-bottom:22px"><h2>Recomendado para você</h2><p class="sub" style="margin:-6px 0 12px">Com base no que você já comprou na loja.</p><div class="grid">${rec.map(card).join("")}</div></section>` : ""}
   ${allH()}`;
   const hero = app.querySelector(":scope > .nv-hero");
-  if (!hero){ app.innerHTML = heroH() + rest; return; }
+  if (!hero){ app.innerHTML = heroH() + rest; app._rest = rest; return; }
   const r = hero.querySelector(".hrate"), n = String(Object.values(rv).flat().length);
   if (r && r.dataset.n !== n){ r.dataset.n = n; r.innerHTML = storeRating(); }
+  if (app._rest === rest) return;
+  const seen = new Set([...app.querySelectorAll('.card[data-mo="1"]')].map(c => c.dataset.id));
   [...app.children].forEach(c => { if (c !== hero) c.remove(); });
-  hero.insertAdjacentHTML("afterend", rest);
+  hero.insertAdjacentHTML("afterend", rest); app._rest = rest;
+  if (seen.size) app.querySelectorAll(".card[data-id]").forEach(c => { if (seen.has(c.dataset.id)) c.dataset.mo = "1"; });
 }
 function allH(){
   // Todos os produtos: disponíveis primeiro, depois reservados/vendidos (mantém a ordem mais recente dentro de cada grupo)
@@ -1142,7 +1184,7 @@ function setCat(c){
 function list(first){
   const el = $("#list"); if (!el) return;
   const t = norm(q), ok = p => (cat==="Todas" || p.category===cat) && (!t || norm(`${p.title} ${p.description} ${p.category}`).includes(t));
-  if (first || !el.querySelector(".empty")) el.innerHTML = products.map(card).join("") + `<p class="empty" hidden></p>`;
+  if (first || !el.querySelector(".empty")){ eagerLeft = 4; el.innerHTML = products.map(card).join("") + `<p class="empty" hidden></p>`; }
   const st = first ? null : window.MO?.flipState(el);
   let n = 0;
   el.querySelectorAll(".card[data-id]").forEach(c => { const p = products.find(x => x.id === c.dataset.id), v = !!p && ok(p); c.hidden = !v; n += v; });
@@ -1175,11 +1217,12 @@ async function savePass(){
   toast("Senha alterada com sucesso");
 }
 // Raridade com as cores do jogo. Só aparece depois que a coluna "rarity" existir na tabela products (veja o formulário do anúncio).
+let eagerLeft = 0;   // quantas fotos de card ainda carregam com prioridade (as primeiras da tela)
 const RAR = {comum:["Comum", "#c3ccd3"], incomum:["Incomum", "#4ea8ff"], rara:["Rara", "#a66bff"], lendaria:["Lendária", "#ff5cc8"], mitica:["Mítica", "#ff4a4a"]};
 function card(p){
-  const r = rating(p.id), rr = RAR[p.rarity];
+  const r = rating(p.id), rr = RAR[p.rarity], eager = eagerLeft > 0 && eagerLeft--;
   const off = Number(p.old_price) > Number(p.price) ? Math.round(100 - Number(p.price) / Number(p.old_price) * 100) : 0;
-  return `<article class="card tilt${p.category === "Frutas" ? " fruit" : ""}${FXN[p.fx] ? " fx-" + p.fx : ""}" data-id="${esc(p.id)}"${rr ? ` data-rar style="--rar:${rr[1]}"` : ""} onclick="openProduct('${p.id}')">${FXN[p.fx] ? `<span class="fxl"></span><span class="fxr">${FXN[p.fx]}</span>` : ""}<div class="ph">${off ? `<span class="ofr">-${off}%</span>` : ""}${p.images[0] ? `<img src="${esc(p.images[0])}" alt="${esc(p.title)}" loading="lazy" decoding="async" width="400" height="250">` : `<img alt="">`}${p.images.length>1 ? `<span class="cnt">${p.images.length} fotos</span>` : ""}</div>
+  return `<article class="card tilt${p.category === "Frutas" ? " fruit" : ""}${FXN[p.fx] ? " fx-" + p.fx : ""}" data-id="${esc(p.id)}"${rr ? ` data-rar style="--rar:${rr[1]}"` : ""} onclick="openProduct('${p.id}')">${FXN[p.fx] ? `<span class="fxl"></span><span class="fxr">${FXN[p.fx]}</span>` : ""}<div class="ph">${off ? `<span class="ofr">-${off}%</span>` : ""}${p.images[0] ? `<img src="${esc(p.images[0])}" alt="${esc(p.title)}" loading="${eager ? "eager" : "lazy"}"${eager ? ' fetchpriority="high"' : ""} decoding="async" width="400" height="250">` : `<img alt="">`}${p.images.length>1 ? `<span class="cnt">${p.images.length} fotos</span>` : ""}</div>
   <div class="in"><div class="row" style="gap:6px"><span class="tag ${p.status}">${ST[p.status]}</span>${rr ? `<span class="tag rar">${rr[0]}</span>` : ""}${p.status==="available" && p.stock>1 ? `<span class="tag">${p.stock} unidades</span>` : ""}</div>
   <h3 class="ct"><span class="ctb" role="button" tabindex="0" onclick="event.stopPropagation();openProduct('${p.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();openProduct('${p.id}')}">${esc(p.title)}</span></h3>
   ${r ? `<div class="stars">${stars(r.avg)} <small>${r.avg.toFixed(1)} (${r.n})</small></div>` : ""}${priceH(p)}${p.status === "available" && p.stock > 0 ? `<button class="btn sm cadd" onclick="event.stopPropagation();cartAdd('${p.id}',this)">+ Sacola</button>` : ""}</div></article>`;
@@ -1583,8 +1626,11 @@ async function saveProduct(id){
     const images = merge ? [...merge.images] : [...PF], files = [...$("#f_i").files];
     for (let i = 0; i < files.length; i++){
       btn.textContent = `Enviando foto ${i+1} de ${files.length}...`;
-      const f = files[i], path = `${Date.now()}-${i}-${f.name.replace(/[^\w.]/g,"_")}`;
-      const { error } = await sb.storage.from("products").upload(path, f);
+      const f0 = files[i], f = await toProductBlob(f0), base = `${Date.now()}-${i}-${f0.name.replace(/[^\w.]/g,"_")}`;
+      let path = f === f0 ? base : base.replace(/\.\w+$/, "") + ".webp";
+      // nome único por envio: a foto pode ficar 1 ano no cache do navegador
+      let { error } = await sb.storage.from("products").upload(path, f, {contentType:f.type || undefined, cacheControl:"31536000"});
+      if (error && f !== f0){ path = base; ({ error } = await sb.storage.from("products").upload(path, f0, {cacheControl:"31536000"})); }
       if (error) return fail("Erro ao enviar foto: " + error.message);
       images.push(sb.storage.from("products").getPublicUrl(path).data.publicUrl);
     }
@@ -2024,7 +2070,8 @@ function cartSet(id, d){ const l = CART.find(x => x.id === id), p = products.fin
 function cartRm(id){ CART = CART.filter(x => x.id !== id); csave(); }
 function bagBtn(){
   const nav = $("#nav"); if (!nav) return; let b = $("#bagb"); const n = cartCount();
-  if (!b){ b = document.createElement("button"); b.id = "bagb"; b.className = "menu-btn"; b.setAttribute("aria-label", "Abrir sacola"); b.onclick = openCart; const mb = $("#mb"); mb ? nav.insertBefore(b, mb) : nav.append(b); }
+  if (!b){ b = document.createElement("button"); b.id = "bagb"; b.className = "menu-btn";  b.onclick = openCart; const mb = $("#mb"); mb ? nav.insertBefore(b, mb) : nav.append(b); }
+  b.setAttribute("aria-label", n ? `Abrir sacola, ${n} ${n === 1 ? "item" : "itens"}` : "Abrir sacola");
   b.innerHTML = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="bagn" ${n ? "" : "hidden"}>${n}</span>`;
 }
 function openCart(){
