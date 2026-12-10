@@ -4,10 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OlipeStore – Contas e frutas de Blox Fruits</title>
-<link rel="icon" type="image/png" href="logo.png"><link rel="apple-touch-icon" href="logo.png"><meta name="theme-color" content="#020a0d">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<meta name="description" content="Contas e frutas de Blox Fruits com pagamento por Pix, entrega em até 24 horas e atendimento pelo chat todos os dias, das 6h à meia-noite.">
+<link rel="canonical" href="https://olipestore.vercel.app/">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="OlipeStore">
+<meta property="og:url" content="https://olipestore.vercel.app/">
+<meta property="og:title" content="OlipeStore – Contas e frutas de Blox Fruits">
+<meta property="og:description" content="Contas e frutas de Blox Fruits com pagamento por Pix, entrega em até 24 horas e atendimento pelo chat todos os dias, das 6h à meia-noite.">
+<meta property="og:image" content="https://olipestore.vercel.app/og-image.jpg?v=6a89c784"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo da OlipeStore e o texto: contas e frutas de Blox Fruits prontas para jogar">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://olipestore.vercel.app/og-image.jpg?v=6a89c784">
+<link rel="icon" type="image/png" href="logo.png"><link rel="apple-touch-icon" href="logo.png"><meta name="theme-color" content="#060d1f">
+<link rel="preconnect" href="https://wchogaofyqheurhnswah.supabase.co" crossorigin><link rel="preconnect" href="https://wchogaofyqheurhnswah.supabase.co">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<!-- GSAP 3.15.1 (animações). Se o CDN cair, a loja funciona igual, só sem animação. -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" integrity="sha384-3vCAhD+a3BOliP3QqjQINn6ZWiZxoqu0WFxX5ZQZgqekDZuSb1mJBrrLMmu94H8f" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" integrity="sha384-H2WL1iy/jKQQ7MTHU2hskZKNHTYWWD/KgKE1vCNnaWY8An2ESTh23KN/fTp8XS3j" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js" integrity="sha384-e98MX/fxZrUXA/6T+aCptryLfHgR2FpEmWxDbbPloHT0Qg79dEXKdLJ/iwD2lzxs" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/Flip.min.js" integrity="sha384-xR88kf2b8M3o5d6ggk7esxOrWIOpcbo46xvxry4lyanM4R2V7ZMwCgrEwNOfsQt0" crossorigin="anonymous"></script>
 <style>
 :root{--bg:#030a1f;--panel:#08142e;--panel2:#0c1d40;--line:#2a5fc7;--sky:#3b8cff;--onsky:#021a3a;--neon:#ffffff;--or:#ff3b4e;--or2:#ff7a86;--fd:"Titan One",Sora,system-ui,sans-serif;--cream:#f4ead2;--txt:#f1f7ff;--mut:#8fb0d6;--red:#ff5c5c;--star:#ffc928;--glow:0 0 0 1px #ffffff55,0 0 14px #ffffff44,0 0 32px #3b8cff44;--g1:#1f6bff40;--g2:#ff3b4e1c;--bgc:#030a1f;--bgc2:#071433;--hdr:#030a1fee;--tbg:#ff3b4e;--tbt:#fff}
 *{box-sizing:border-box}
@@ -25,7 +40,7 @@ header{display:flex;align-items:center;gap:12px;padding:12px 5vw;border-bottom:1
 main{padding:24px 5vw 50px;max-width:1200px;margin:auto}
 h1,h2{font-family:var(--fd);font-weight:400;font-style:normal;letter-spacing:.4px}h1{font-size:clamp(2rem,5vw,3.4rem);margin:0 0 8px;line-height:1.05;text-shadow:0 3px 0 var(--line)}h2{margin:0 0 12px;font-size:1.5rem;text-shadow:0 2px 0 var(--line)}h3{margin:18px 0 8px}
 .sub{color:var(--mut);margin:0 0 20px}
-.hero{position:relative;overflow:hidden;display:grid;grid-template-columns:1.2fr .8fr;gap:10px 24px;align-items:center;border:1px solid var(--neon);box-shadow:var(--glow);border-radius:6px 28px 6px 28px;padding:28px;margin-bottom:26px;background:radial-gradient(circle at 85% 40%,var(--g1),transparent 55%),linear-gradient(135deg,var(--panel2),var(--bg))}.hero-logo{width:100%;max-width:340px;justify-self:center;animation:floaty 5s ease-in-out infinite;filter:drop-shadow(0 8px 24px #1f6bffaa)}@keyframes floaty{50%{transform:translateY(-8px) rotate(-1deg)}}
+.hero{position:relative;overflow:hidden;display:grid;grid-template-columns:1.2fr .8fr;gap:10px 24px;align-items:center;border:1px solid var(--neon);box-shadow:var(--glow);border-radius:6px 28px 6px 28px;padding:28px;margin-bottom:26px;background:radial-gradient(circle at 85% 40%,var(--g1),transparent 55%),linear-gradient(135deg,var(--panel2),var(--bg))}.hero-logo{width:100%;max-width:340px;justify-self:center;filter:drop-shadow(0 8px 24px #1f6bffaa)}@keyframes floaty{50%{transform:translateY(-8px) rotate(-1deg)}}
 .badges{display:flex;gap:8px;flex-wrap:wrap;font-size:.82rem}.badges span{border:1px solid #1f6bff99;background:#0a1f4d99;border-radius:99px;padding:4px 12px;color:var(--txt)}.badges span::before{content:"";display:inline-block;width:7px;height:12px;margin-right:7px;background:var(--or);clip-path:polygon(60% 0,0 58%,45% 58%,30% 100%,100% 40%,55% 40%);vertical-align:-1px}
 .bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}.bar input{flex:1;min-width:220px}
 .chip{border:1px solid var(--line);background:var(--panel);color:var(--txt);border-radius:99px;padding:8px 16px;cursor:pointer}.chip.on{background:var(--sky);color:var(--onsky);border-color:var(--sky);box-shadow:var(--glow)}
@@ -90,19 +105,15 @@ details.acc{border:1px solid var(--line);border-radius:12px;padding:0 14px;margi
 @media (max-width:560px){.grid{grid-template-columns:repeat(2,1fr);gap:12px}.hero{padding:16px}.price{font-size:1.25rem}}
 
 /* ===== OlipeStore: cards 3D, banners, IA ===== */
-.card.tilt{position:relative;border-radius:6px 20px 6px 20px;border-color:#ffffffd0;box-shadow:0 10px 26px #000a,0 0 0 1px #ffffff33,0 0 18px var(--bcg,#ffffff2b);transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out,translate .6s cubic-bezier(.2,.8,.2,1),opacity .6s;will-change:transform;translate:0 0}
-.card.tilt.hot{transition:transform .06s linear}
-.card.tilt:not(.seen){opacity:0;translate:0 28px}
+.card.tilt{position:relative;border-radius:6px 20px 6px 20px;border-color:#ffffffd0;box-shadow:0 10px 26px #000a,0 0 0 1px #ffffff33,0 0 18px var(--bcg,#ffffff2b);transition:box-shadow .3s,border-color .3s}
 .card.tilt::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1.5px var(--bc,#fff),inset 0 0 22px var(--bcg,#3b8cffaa);opacity:.55;animation:pulseb 3.4s ease-in-out infinite;pointer-events:none;z-index:3}
 .card.tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:4;background:radial-gradient(circle at var(--mx,50%) var(--my,0%),#ffffff33,transparent 45%);opacity:0;transition:opacity .25s}
 .card.tilt.hot::after{opacity:1}
-.card.tilt.sweep .ph::after{animation:sweep 1.1s ease-out}
 .ph{overflow:hidden}.ph::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-60%;background:linear-gradient(100deg,transparent,#ffffff55,transparent);transform:skewX(-18deg);pointer-events:none}
-.card.tilt .ph img{transform:translate3d(calc(var(--px,0)*-9px),calc(var(--py,0)*-7px),0) scale(1.1);transition:transform .3s ease-out;box-shadow:0 8px 20px #0008}
 .card.tilt:hover .ph::after{animation:sweep 1s ease-out}
 @keyframes pulseb{50%{opacity:.8}}
 @keyframes sweep{to{left:130%}}
-.ofr{position:absolute;left:8px;top:8px;z-index:5;font-family:var(--fd);font-style:normal;font-size:1.05rem;padding:3px 12px 3px 10px;color:#fff;background:linear-gradient(180deg,var(--or2),var(--or));clip-path:polygon(0 0,100% 0,88% 50%,100% 100%,0 100%);animation:wob 2.6s ease-in-out infinite;transform-origin:left center}
+.ofr{position:absolute;left:8px;top:8px;z-index:5;font-family:var(--fd);font-style:normal;font-size:1.05rem;padding:3px 12px 3px 10px;color:#fff;background:linear-gradient(180deg,var(--or2),var(--or));clip-path:polygon(0 0,100% 0,88% 50%,100% 100%,0 100%);transform-origin:left center}
 .ofr.in-box{position:static;display:inline-block;margin-right:12px;vertical-align:middle;font-size:1.3rem}
 @keyframes wob{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(2deg) scale(1.08)}}
 .pbox{display:flex;align-items:center;flex-wrap:wrap;margin:8px 0}.pbox .price{font-size:2rem}
@@ -150,19 +161,9 @@ details.acc{border:1px solid var(--line);border-radius:12px;padding:0 14px;margi
 .lob-f{display:flex;gap:8px;flex-wrap:wrap}.lob-f select{width:auto;flex:none}.lob-f input{flex:1;min-width:180px}
 
 /* ===== Frutas animadas ===== */
-.card.fruit .ph img{animation:hop 1.9s cubic-bezier(.3,.1,.3,1) infinite;transform-origin:50% 100%}
-.card.fruit:nth-child(2n) .ph img{animation-delay:-.6s}.card.fruit:nth-child(3n) .ph img{animation-delay:-1.2s}.card.fruit:nth-child(5n) .ph img{animation-delay:-.3s}
-@keyframes hop{0%,100%{translate:0 0;scale:1 1}12%{translate:0 0;scale:1.05 .93}38%{translate:0 -11px;scale:.98 1.05}58%{translate:0 0;scale:1 1}66%{translate:0 0;scale:1.04 .95}74%{translate:0 0;scale:1 1}}
-.card.fruit .ph::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(circle at 50% 62%,#ff9f1c55,transparent 62%),radial-gradient(circle at 50% 100%,#1f6bff55,transparent 55%);mix-blend-mode:screen;animation:aura 2.4s ease-in-out infinite}
+.card.fruit .ph::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(circle at 50% 62%,#ff9f1c55,transparent 62%),radial-gradient(circle at 50% 100%,#1f6bff55,transparent 55%);mix-blend-mode:screen}
 @keyframes aura{50%{opacity:.45}}
-.card.fruit.jump .ph img{animation:bigjump .7s cubic-bezier(.2,.8,.3,1) 1}
-@keyframes bigjump{0%{translate:0 0;scale:1.08 .88}30%{translate:0 -26px;scale:.94 1.1}60%{translate:0 0;scale:1.08 .9}80%{translate:0 -6px;scale:1 1}100%{translate:0 0;scale:1 1}}
-.sp{position:absolute;z-index:6;left:var(--x);top:var(--y);width:9px;height:15px;pointer-events:none;background:var(--c);clip-path:polygon(60% 0,0 58%,45% 58%,30% 100%,100% 40%,55% 40%);animation:spark .75s ease-out forwards}
-@keyframes spark{0%{opacity:1;transform:translate(-50%,-50%) scale(.6) rotate(0)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.3) rotate(var(--r))}}
-.hfruit{position:absolute;z-index:1;width:var(--s);height:var(--s);object-fit:cover;border-radius:50%;border:2px solid #4d8dff;box-shadow:0 8px 20px #0009,0 0 18px #1f6bff99;pointer-events:none;left:var(--l);top:var(--t);animation:hbounce var(--dur) cubic-bezier(.3,.1,.3,1) infinite;animation-delay:var(--dl)}
-@keyframes hbounce{0%,100%{translate:0 0;rotate:-6deg;scale:1 1}15%{scale:1.06 .92}45%{translate:0 -22px;rotate:8deg;scale:.97 1.05}65%{translate:0 0;rotate:-6deg;scale:1.05 .94}78%{scale:1 1}}
 .hero>div,.hero>.hero-logo{position:relative;z-index:2}
-@media (max-width:720px){.hfruit{--s:46px!important}.hfruit:nth-of-type(n+4){display:none}}
 
 /* ===== Temas por data (admin escolhe) ===== */
 html[data-theme=blackfriday]{--bg:#050506;--panel:#0e0e11;--panel2:#17171c;--line:#8f1d28;--sky:#ff2a3c;--onsky:#fff;--or:#ffe14a;--or2:#fff08a;--g1:#ff2a3c38;--g2:#ffe14a16;--bgc:#050506;--bgc2:#0d0d11;--hdr:#050506ee;--txt:#fff;--mut:#b5b5bd;--tbg:#ff2a3c;--tbt:#fff;--glow:0 0 0 1px #ffffff55,0 0 14px #ffffff44,0 0 32px #ff2a3c55}
@@ -242,7 +243,6 @@ header{transition:padding .25s}header.sm{padding-top:5px;padding-bottom:5px}
 .pstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 4px}.pstats div{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center}.pstats b{display:block;font-family:var(--fd);font-weight:400;color:var(--or)}.pstats small{color:var(--mut)}
 #pfm .box::before{content:"";display:block;height:74px;margin:-22px -22px -44px;background:linear-gradient(135deg,var(--sky),var(--or));opacity:.5;border-radius:inherit}
 .rel{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:6px 0 12px}
-.hero::after{content:"";position:absolute;right:-30px;top:-20px;bottom:-20px;width:110px;background:linear-gradient(var(--or),transparent);opacity:.2;transform:skewX(-18deg);pointer-events:none}
 @media (prefers-reduced-motion:reduce){#app>*,.modal,.modal .box{animation:none!important}}
 /* ===== v6: perfil VIP + cantos tematicos ===== */
 .tc{position:fixed;z-index:3;pointer-events:none;font-size:clamp(34px,6vw,64px);filter:drop-shadow(0 0 10px #000a);animation:tcs 5s ease-in-out infinite}
@@ -269,16 +269,12 @@ header{transition:padding .25s}header.sm{padding-top:5px;padding-bottom:5px}
 
 /* ===== v7: anúncios por tema ===== */
 .card{position:relative}
-html[data-theme] .card.tilt::before{position:absolute;top:6px;right:8px;z-index:2;font-size:22px;pointer-events:none;animation:wob 3s ease-in-out infinite;filter:drop-shadow(0 0 6px #000a)}
-html[data-theme="halloween"] .card.tilt::before{content:"🎃"}html[data-theme="natal"] .card.tilt::before{content:"🎄"}html[data-theme="pascoa"] .card.tilt::before{content:"🥚"}html[data-theme="anonovo"] .card.tilt::before{content:"🎆"}html[data-theme="blackfriday"] .card.tilt::before{content:"🏷️"}
-html[data-theme="halloween"] .hero,html[data-theme="halloween"] .tbar{box-shadow:0 0 28px #ff8a1f66,0 0 60px #9dff3a22}
-html[data-theme="natal"] .hero,html[data-theme="natal"] .tbar{box-shadow:0 0 28px #ff3b4e55,0 0 60px #2fbf71333}
-html[data-theme="blackfriday"] .hero,html[data-theme="blackfriday"] .tbar{box-shadow:0 0 30px #ffc92866}
-.hero::after{content:"";position:absolute;top:0;bottom:0;width:30%;left:-50%;background:linear-gradient(100deg,transparent,#ffffff22,transparent);transform:skewX(-18deg);animation:sweep 5s infinite;pointer-events:none}
+html[data-theme="halloween"] .tbar{box-shadow:0 0 28px #ff8a1f66,0 0 60px #9dff3a22}
+html[data-theme="natal"] .tbar{box-shadow:0 0 28px #ff3b4e55,0 0 60px #2fbf71333}
+html[data-theme="blackfriday"] .tbar{box-shadow:0 0 30px #ffc92866}
 @media(prefers-reduced-motion:reduce){.card.tilt::before,.hero::after{animation:none}}
 
 /* ===== v8: desempenho ===== */
-.card{content-visibility:auto;contain-intrinsic-size:auto 290px}
 .card.tilt::before{animation:none;opacity:.6}
 .card.fruit:not(.vis) .ph img,.card.fruit:not(.vis) .ph::before,.card:not(.vis) .fxl,.card:not(.vis) .fxl::before,.card:not(.vis) .fxl::after,.card:not(.vis) .fxr,.card:not(.vis) .ofr{animation-play-state:paused!important}
 .card.fruit .ph::before{mix-blend-mode:normal;opacity:.6}
@@ -294,7 +290,6 @@ html.lite .card.fruit .ph::before,html.lite .tc{display:none}
 html.lite .hfruit:nth-of-type(n+3){display:none}
 html.lite .fxl,html.lite .fxl::before,html.lite .fxl::after,html.lite .fxr,html.lite .ofr{animation:none!important}
 html.lite .card.tilt{box-shadow:0 4px 12px #0008}
-html.lite .card.tilt:not(.seen){translate:none}
 #fxc{position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
 html.fxoff #fxc{display:none}
 .tc{filter:none}
@@ -327,14 +322,13 @@ html{scroll-behavior:smooth}
 /* aurora animada no fundo */
 #aur{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
 #aur i{position:absolute;width:60vmax;height:60vmax;border-radius:50%;opacity:.55;will-change:transform;mix-blend-mode:screen}
-#aur i:nth-child(1){left:-18vmax;top:-22vmax;background:radial-gradient(circle,var(--sky) 0,transparent 62%);animation:aur1 24s ease-in-out infinite alternate}
-#aur i:nth-child(2){right:-22vmax;top:8vh;background:radial-gradient(circle,var(--or) 0,transparent 62%);opacity:.34;animation:aur2 30s ease-in-out infinite alternate}
-#aur i:nth-child(3){left:18vw;bottom:-34vmax;background:radial-gradient(circle,var(--or2) 0,transparent 62%);opacity:.22;animation:aur3 36s ease-in-out infinite alternate}
+#aur i:nth-child(1){left:-18vmax;top:-22vmax;background:radial-gradient(circle,var(--sky) 0,transparent 62%)}
+#aur i:nth-child(2){right:-22vmax;top:8vh;background:radial-gradient(circle,var(--or) 0,transparent 62%);opacity:.34}
+#aur i:nth-child(3){left:18vw;bottom:-34vmax;background:radial-gradient(circle,var(--or2) 0,transparent 62%);opacity:.22}
 @keyframes aur1{to{transform:translate(26vw,16vh) scale(1.25)}}
 @keyframes aur2{to{transform:translate(-24vw,22vh) scale(.82)}}
 @keyframes aur3{to{transform:translate(20vw,-20vh) scale(1.3)}}
 #aur::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,transparent 45%,#0009 100%)}
-body::after{animation:gridmove 18s linear infinite}
 @keyframes gridmove{to{background-position:0 56px,56px 0}}
 
 /* luz que segue o mouse */
@@ -343,47 +337,34 @@ body::after{animation:gridmove 18s linear infinite}
 
 /* header de vidro com linha de energia */
 header{background:linear-gradient(180deg,color-mix(in srgb,var(--bgc) 92%,transparent),color-mix(in srgb,var(--bgc) 72%,transparent))!important;backdrop-filter:blur(16px) saturate(1.6);-webkit-backdrop-filter:blur(16px) saturate(1.6);border-bottom-color:transparent!important}
-header::before{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,var(--sky),#fff,var(--or),transparent);background-size:200% 100%;animation:hline 4s linear infinite;box-shadow:0 0 14px var(--sky)}
+header::before{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,var(--sky),#fff,var(--or),transparent);background-size:200% 100%;box-shadow:0 0 14px var(--sky)}
 @keyframes hline{to{background-position:-200% 0}}
-.brand{background:linear-gradient(100deg,#fff 20%,var(--sky) 40%,#fff 50%,var(--or) 62%,#fff 80%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shine 5s linear infinite;text-shadow:none!important;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--sky) 60%,transparent))}
-.brand b{-webkit-text-fill-color:var(--or)}
-.brand img{-webkit-text-fill-color:initial;animation:logopulse 3.2s ease-in-out infinite}
 @keyframes shine{to{background-position:-250% 0}}
 @keyframes logopulse{50%{filter:drop-shadow(0 0 16px var(--sky)) drop-shadow(0 0 30px color-mix(in srgb,var(--or) 70%,transparent));transform:scale(1.05)}}
 
 /* títulos com brilho */
-h1{background:linear-gradient(100deg,#fff 30%,var(--sky) 48%,var(--or2) 56%,#fff 72%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shine 7s linear infinite;text-shadow:none;filter:drop-shadow(0 3px 0 var(--line)) drop-shadow(0 0 18px color-mix(in srgb,var(--sky) 50%,transparent))}
 h2{text-shadow:0 2px 0 var(--line),0 0 18px color-mix(in srgb,var(--sky) 55%,transparent)}
 
 /* HERO */
-.hero{border-color:transparent;background:radial-gradient(circle at 85% 40%,var(--g1),transparent 55%),linear-gradient(135deg,color-mix(in srgb,var(--panel2) 88%,transparent),color-mix(in srgb,var(--bg) 90%,transparent));backdrop-filter:blur(6px)}
-.hero::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:conic-gradient(from var(--ang),var(--sky),#fff,var(--or),var(--or2),var(--sky));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:spin 5s linear infinite;pointer-events:none;z-index:3}
+.hero{border-color:transparent;background:radial-gradient(circle at 85% 40%,var(--g1),transparent 55%),linear-gradient(135deg,color-mix(in srgb,var(--panel2) 88%,transparent),color-mix(in srgb,var(--bg) 90%,transparent))}
 @keyframes spin{to{--ang:360deg}}
-.hero-logo{animation:floaty 5s ease-in-out infinite,logoglow 3s ease-in-out infinite!important}
-@keyframes logoglow{50%{filter:drop-shadow(0 10px 40px var(--sky)) drop-shadow(0 0 30px var(--or))}}
 .badges span{backdrop-filter:blur(6px);transition:translate .2s,box-shadow .2s,background .2s}
 .badges span:hover{translate:0 -3px;background:color-mix(in srgb,var(--sky) 30%,transparent);box-shadow:0 0 16px var(--sky)}
 
 /* CARDS: borda neon giratória + holograma */
-.card.tilt{border-color:transparent;background:linear-gradient(var(--panel),var(--panel)) padding-box,conic-gradient(from var(--ang),#ffffff55,var(--sky),#ffffff55,var(--or),#ffffff55) border-box;border:1.5px solid transparent;transition:transform .25s ease-out,translate .6s cubic-bezier(.2,.8,.2,1),opacity .6s,box-shadow .3s,filter .3s}
-.card.tilt:hover,.card.tilt.hot{animation:spin 3s linear infinite;box-shadow:0 18px 44px #000c,0 0 34px color-mix(in srgb,var(--sky) 70%,transparent),0 0 70px color-mix(in srgb,var(--or) 28%,transparent);filter:saturate(1.15) brightness(1.05)}
+.card.tilt{border-color:transparent;background:linear-gradient(var(--panel),var(--panel)) padding-box,conic-gradient(from var(--ang),#ffffff55,var(--sky),#ffffff55,var(--or),#ffffff55) border-box;border:1.5px solid transparent;transition:box-shadow .3s,border-color .3s}
+.card.tilt:hover,.card.tilt.hot{box-shadow:0 18px 44px #000c,0 0 34px color-mix(in srgb,var(--sky) 70%,transparent),0 0 70px color-mix(in srgb,var(--or) 28%,transparent)}
 .card.tilt::after{background:radial-gradient(circle at var(--mx,50%) var(--my,0%),#ffffff55,transparent 38%),linear-gradient(115deg,transparent 30%,color-mix(in srgb,var(--sky) 28%,transparent) 42%,color-mix(in srgb,var(--or) 26%,transparent) 50%,transparent 62%);mix-blend-mode:screen}
-.card.tilt:not(.seen){opacity:0;translate:0 40px;scale:.94}
-.card.tilt.seen{animation:cardin .7s cubic-bezier(.2,.9,.3,1.2) both}
-@keyframes cardin{from{filter:blur(8px) brightness(2)}to{filter:none}}
 .card .in b,.card .in strong{transition:color .2s}
-.card:hover .price{animation:pricepop .5s ease}
-@keyframes pricepop{40%{transform:scale(1.14);text-shadow:0 0 24px var(--or)}}
-.price{background:linear-gradient(100deg,var(--or) 30%,#fff 50%,var(--or) 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shine 4s linear infinite;display:inline-block;text-shadow:none;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--or) 55%,transparent))}
 .old{-webkit-text-fill-color:var(--mut)}
-.ofr{box-shadow:0 0 18px var(--or);animation:wob 2.6s ease-in-out infinite,ofrg 1.6s ease-in-out infinite alternate}
+.ofr{box-shadow:0 0 18px var(--or)}
 @keyframes ofrg{to{filter:brightness(1.35) drop-shadow(0 0 8px var(--or))}}
-.card.tilt .ph img{transition:transform .5s cubic-bezier(.2,.8,.2,1),filter .4s}
+.card.tilt .ph img{transition:filter .4s}
 .card.tilt:hover .ph img{filter:saturate(1.25) contrast(1.06)}
 
 /* BOTÕES */
 .btn{position:relative;overflow:hidden;isolation:isolate}
-.btn.pri{box-shadow:0 0 0 1px #fff3,0 4px 18px color-mix(in srgb,var(--sky) 55%,transparent);animation:btnpulse 2.8s ease-in-out infinite}
+.btn.pri{box-shadow:0 0 0 1px #fff3,0 4px 18px color-mix(in srgb,var(--sky) 55%,transparent)}
 @keyframes btnpulse{50%{box-shadow:0 0 0 1px #fff5,0 4px 28px color-mix(in srgb,var(--sky) 90%,transparent),0 0 40px color-mix(in srgb,var(--or) 30%,transparent)}}
 .btn:not(:disabled):active{scale:.95}
 .rpl{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#fff9,#fff0 70%);transform:scale(0);animation:rpl .65s ease-out forwards;z-index:-1}
@@ -403,10 +384,9 @@ input:focus,textarea:focus,select:focus{background:color-mix(in srgb,var(--panel
 @keyframes toastin{from{translate:0 40px;opacity:0;scale:.8}}
 .dr-box{backdrop-filter:blur(14px);background:linear-gradient(180deg,color-mix(in srgb,var(--panel) 95%,transparent),var(--bg))}
 .dr-item{transition:padding .2s,background .2s,border-color .2s,translate .2s}.dr-item:hover{padding-left:20px;border-left-color:var(--or);background:linear-gradient(90deg,color-mix(in srgb,var(--sky) 22%,transparent),transparent)}
-.bagn{animation:bagpulse 1.8s ease-in-out infinite}@keyframes bagpulse{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--or) 0%,transparent),0 0 14px var(--or)}}
+@keyframes bagpulse{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--or) 0%,transparent),0 0 14px var(--or)}}
 .msg{animation:msgin .35s cubic-bezier(.2,.9,.3,1.3)}@keyframes msgin{from{opacity:0;translate:0 12px;scale:.92}}
 .tbar{box-shadow:0 4px 24px color-mix(in srgb,var(--tbg) 55%,transparent)}
-.tbar::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 35%,#ffffff55 50%,transparent 65%);background-size:250% 100%;animation:hline 3.5s linear infinite;pointer-events:none}
 
 /* raios de luz de fundo (temas) */
 #rays{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.2s}
@@ -430,25 +410,20 @@ html:not([data-theme]) #fxo{background:radial-gradient(ellipse at 50% 0,#9fd0ff,
 html[data-theme=halloween] body::after{background-image:linear-gradient(#ff8a1f14 1px,transparent 1px),linear-gradient(90deg,#7a2cff14 1px,transparent 1px)}
 html[data-theme=halloween] .card.tilt:hover{box-shadow:0 18px 44px #000c,0 0 40px #ff8a1fcc,0 0 80px #9dff3a44}
 html[data-theme=halloween] h1{filter:drop-shadow(0 3px 0 #5a2a00) drop-shadow(0 0 22px #ff8a1f)}
-html[data-theme=halloween] .brand{animation:shine 5s linear infinite,flick 4s steps(1) infinite}
 @keyframes flick{0%,92%,96%,100%{opacity:1}94%,98%{opacity:.55}}
-html[data-theme=halloween] .hero{animation:hflick 6s ease-in-out infinite}@keyframes hflick{50%{box-shadow:0 0 50px #ff8a1f88,0 0 90px #7a2cff44}}
 html[data-theme=natal] .card.tilt:hover{box-shadow:0 18px 44px #000c,0 0 36px #58b8ffcc,0 0 70px #ff3b4e55}
-html[data-theme=natal] header::before{background:repeating-linear-gradient(90deg,#ff3b4e 0 28px,#ffd23f 28px 56px,#1fd16b 56px 84px,#58b8ff 84px 112px);background-size:112px 100%;animation:xlights 1.2s steps(2) infinite;height:3px;filter:blur(.4px)}
+html[data-theme=natal] header::before{background:repeating-linear-gradient(90deg,#ff3b4e 0 28px,#ffd23f 28px 56px,#1fd16b 56px 84px,#58b8ff 84px 112px);background-size:112px 100%;animation:xlights 2.4s steps(2) infinite;height:3px;filter:blur(.4px)}
 @keyframes xlights{50%{filter:brightness(1.8) blur(.4px)}}
 html[data-theme=blackfriday] header::before{background:repeating-linear-gradient(-45deg,#ffe14a 0 10px,#111 10px 20px);background-size:28px 28px;animation:haz 1s linear infinite}
 html[data-theme=blackfriday] h1{filter:drop-shadow(0 3px 0 #5a0008) drop-shadow(0 0 20px #ff2a3c)}
-html[data-theme=blackfriday] .card.tilt{animation:bfshake 5s infinite}
 @keyframes bfshake{0%,94%,100%{translate:0 0}95%{translate:-2px 1px}97%{translate:2px -1px}}
-html[data-theme=blackfriday] .card.tilt:hover{animation:spin 3s linear infinite;box-shadow:0 18px 44px #000c,0 0 36px #ff2a3ccc,0 0 70px #ffe14a55}
+html[data-theme=blackfriday] .card.tilt:hover{box-shadow:0 18px 44px #000c,0 0 36px #ff2a3ccc,0 0 70px #ffe14a55}
 html[data-theme=pascoa] .card.tilt:hover{box-shadow:0 18px 44px #000c,0 0 36px #7ee8d0cc,0 0 70px #ff8fc755}
 html[data-theme=anonovo] .card.tilt:hover{box-shadow:0 18px 44px #000c,0 0 40px #ffd23fcc,0 0 80px #3b8cff44}
 html[data-theme=anonovo] h1{filter:drop-shadow(0 3px 0 #5a4500) drop-shadow(0 0 22px #ffd23f)}
 html[data-theme=namorados] .card.tilt:hover{box-shadow:0 18px 44px #000c,0 0 40px #ff5c9dcc,0 0 80px #ff2a6d55}
-html[data-theme=namorados] .hero{animation:heart 1.6s ease-in-out infinite}@keyframes heart{14%{scale:1.008}28%{scale:1}42%{scale:1.012}70%{scale:1}}
 html[data-theme=carnaval] body::before{animation:carn 8s linear infinite}@keyframes carn{to{filter:hue-rotate(360deg)}}
 html[data-theme=carnaval] .card.tilt:hover{box-shadow:0 18px 44px #000c,0 0 40px #ff3bb4cc,0 0 80px #3be0ff66}
-html[data-theme=carnaval] .brand,html[data-theme=carnaval] h1{animation:shine 3s linear infinite,carn 6s linear infinite}
 html[data-theme=copa] .card.tilt:hover{box-shadow:0 18px 44px #000c,0 0 40px #ffd800cc,0 0 80px #00c46a66}
 html[data-theme=copa] header::before{background:linear-gradient(90deg,#00a859 0 33%,#ffd800 33% 66%,#1a4dd6 66%);animation:none;height:3px}
 
@@ -490,33 +465,27 @@ input:focus,textarea:focus,select:focus{border-color:var(--k-teal);box-shadow:0 
 .nv-hero .row{margin-top:20px}
 .nv-orb{position:relative;width:min(380px,82vw);aspect-ratio:1;justify-self:center}
 .nv-orb::before{content:"";position:absolute;inset:12%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7ff5e855,#0b2a3099 55%,#031116);border:1px solid var(--k-line);box-shadow:0 0 70px #19d3c04d,inset 0 0 40px #19d3c033}
-.nv-orb .ring{position:absolute;border-radius:50%;border:1px dashed #7ff5e84d;animation:nvspin 40s linear infinite}
-.nv-orb .r1{inset:0}.nv-orb .r2{inset:-9%;border-style:solid;border-color:#7ff5e81a;animation-duration:70s;animation-direction:reverse}
+.nv-orb .ring{position:absolute;border-radius:50%;border:1px dashed #7ff5e84d}
+.nv-orb .r1{inset:0}.nv-orb .r2{inset:-9%;border-style:solid;border-color:#7ff5e81a}
 .nv-orb .hero-logo{position:absolute;inset:0;margin:auto;width:48%;max-width:none;filter:drop-shadow(0 0 22px #19d3c0cc)}
-.nv-chip{position:absolute;padding:9px 14px;border-radius:12px;background:#0b2a30b3;border:1px solid var(--k-line);backdrop-filter:blur(10px);font-size:.82rem;font-weight:600;box-shadow:0 10px 30px #000a,0 0 22px #19d3c022;animation:nvf 9s ease-in-out infinite;white-space:nowrap}
+.nv-chip{position:absolute;padding:9px 14px;border-radius:12px;background:#0b2a30b3;border:1px solid var(--k-line);backdrop-filter:blur(10px);font-size:.82rem;font-weight:600;box-shadow:0 10px 30px #000a,0 0 22px #19d3c022;white-space:nowrap}
 .nv-chip b{display:inline-grid;place-items:center;width:18px;height:18px;margin-right:8px;border-radius:50%;background:var(--k-teal);color:#02161a;font-size:.7rem}
 .nv-chip.c1{left:-6%;top:14%}.nv-chip.c2{right:-8%;top:44%;animation-delay:-3s}.nv-chip.c3{left:6%;bottom:6%;animation-delay:-6s}
 @keyframes nvspin{to{transform:rotate(360deg)}}
 @keyframes nvf{50%{transform:translateY(-16px) rotate(calc(var(--r,0deg) + 3deg))}}
-/* floating glass documents */
-.nv-float{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
-.nv-doc{position:absolute;width:var(--w,110px);aspect-ratio:3/4;border-radius:14px;border:1px solid var(--k-line);opacity:.5;transform:rotate(var(--r,0deg));animation:nvf var(--t,14s) ease-in-out infinite;animation-delay:var(--d,0s);box-shadow:0 0 40px #19d3c022,inset 0 0 22px #19d3c014;
-background:linear-gradient(#7ff5e85a,#7ff5e85a) 16% 36%/52% 3px no-repeat,linear-gradient(#7ff5e844,#7ff5e844) 16% 48%/68% 3px no-repeat,linear-gradient(#7ff5e844,#7ff5e844) 16% 60%/44% 3px no-repeat,linear-gradient(#7ff5e82e,#7ff5e82e) 16% 72%/60% 3px no-repeat,linear-gradient(160deg,#19d3c01f,#0b2a3014)}
-.nv-doc::after{content:"✓";position:absolute;left:14%;top:9%;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;color:#02161a;background:var(--k-teal);box-shadow:0 0 14px var(--k-teal)}
-.d1{left:3%;top:18%;--r:-8deg}.d2{right:5%;top:10%;--w:150px;--r:8deg;--t:17s;--d:-4s}.d3{left:10%;bottom:7%;--w:88px;--r:6deg;--t:12s;--d:-2s}.d4{right:9%;bottom:12%;--w:124px;--r:-6deg;--t:15s;--d:-7s}.d5{left:47%;top:58%;--w:76px;--r:12deg;opacity:.28;--t:19s}
 /* shop cards */
 .grid{gap:20px}
-.card.tilt{background:linear-gradient(170deg,#0d333a8c,#06181dcc);border:1px solid var(--k-line);border-radius:18px;box-shadow:0 14px 36px #000a,0 0 0 1px #19d3c014;backdrop-filter:blur(6px)}
+.card.tilt{background:linear-gradient(170deg,#0d333af2,#06181dfa);border:1px solid var(--k-line);border-radius:18px;box-shadow:0 14px 36px #000a,0 0 0 1px #19d3c014}
 .card.tilt::before{border-radius:inherit;box-shadow:inset 0 0 0 1px #7ff5e826,inset 0 0 26px #19d3c01f;animation:none;opacity:1}
 .card.tilt:hover{border-color:var(--k-teal);box-shadow:0 18px 44px #000b,0 0 34px #19d3c044}
-.card .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,#031116cc)}
+.card .ph::after{content:"";position:absolute;inset:0;width:auto;transform:none;animation:none!important;background:linear-gradient(180deg,transparent 62%,#031116a6)}
 .card img{aspect-ratio:16/10}
 .price{font-family:var(--fd);font-size:1.15rem;color:var(--k-amber);text-shadow:0 0 16px #ffb34055}
 .ofr{background:var(--k-amber);color:#2a1700}
 /* login: attention on the panel */
 .modal{background:#010609d9;backdrop-filter:blur(10px)}
 .modal .box,.gate-box{position:relative;background:linear-gradient(170deg,#0d333ae6,#041217f2);border:1px solid #7ff5e866;border-radius:24px;box-shadow:0 0 0 1px #19d3c022,0 0 60px #19d3c040,0 30px 80px #000c}
-.modal .box::before,.gate-box::before{content:"";position:absolute;inset:-60px;z-index:-1;border-radius:50%;background:radial-gradient(circle,#19d3c02e,transparent 65%);animation:nvpulse 4s ease-in-out infinite;pointer-events:none}
+.modal .box::before,.gate-box::before{content:"";position:absolute;inset:-60px;z-index:-1;border-radius:50%;background:radial-gradient(circle,#19d3c02e,transparent 65%);pointer-events:none}
 @keyframes nvpulse{50%{opacity:.45;transform:scale(1.06)}}
 .modal:has(.nv-authmark) .box{margin:auto;width:min(430px,100%)}
 .modal:has(.nv-authmark)::before,.modal:has(.nv-authmark)::after,.gate::before,.gate::after{content:"✓";position:absolute;width:128px;aspect-ratio:3/4;border-radius:16px;border:1px solid var(--k-line);background:linear-gradient(160deg,#19d3c026,#0b2a3022);display:grid;place-items:start center;padding-top:16px;color:var(--k-teal);font-size:1.5rem;box-shadow:0 0 50px #19d3c033;animation:nvf 10s ease-in-out infinite;pointer-events:none}
@@ -525,13 +494,117 @@ background:linear-gradient(#7ff5e85a,#7ff5e85a) 16% 36%/52% 3px no-repeat,linear
 .gate{background:#010609f0;backdrop-filter:blur(10px)}
 .gate-box .rules{scrollbar-color:#19d3c066 transparent}
 .acc{background:#0b2a3066;border:1px solid var(--k-line);border-radius:14px}
-#gok{align-self:stretch;padding:14px;font-size:1rem;animation:nvbtn 2.6s ease-in-out infinite}
+#gok{align-self:stretch;padding:14px;font-size:1rem}
 @keyframes nvbtn{50%{box-shadow:0 0 44px #19d3c0aa}}
 footer{color:var(--k-mut)}
 .lite .nv-float,.lite .nv-orb .ring,.lite .modal::before,.lite .modal::after,.lite .gate::before,.lite .gate::after{display:none}
 .lite .nv-chip,.lite .modal .box::before,.lite .gate-box::before,.lite #gok{animation:none}
-@media(max-width:900px){.nv-hero{grid-template-columns:1fr}.modal:has(.nv-authmark)::before,.modal:has(.nv-authmark)::after,.gate::before,.gate::after,.d5,.d2{display:none}}
+@media(max-width:900px){.nv-hero{grid-template-columns:1fr}.modal:has(.nv-authmark)::before,.modal:has(.nv-authmark)::after,.gate::before,.gate::after{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+/* =====================================================================
+   v10 – visual limpo + movimento com GSAP (dez/2026)
+   ===================================================================== */
+body{overflow-x:clip}
+#fxc{z-index:-1}
+#rays,#mglow,.tc{display:none!important}
+.brand b{color:var(--sky)}
+/* topo: sem moldura, texto alinhado com o resto da página */
+.nv-hero{padding:30px 0 40px;backdrop-filter:none;-webkit-backdrop-filter:none}
+.nv-hero h1{margin-bottom:4px}
+.nv-hero h1 span{display:block}.nv-hero h1 .h1a{color:var(--txt)}.nv-hero h1 .h1b{color:var(--sky)}
+.nv-hero .hw-mask{padding:0 .06em .16em;margin:0 -.06em -.16em}
+.hrate{min-height:calc(2.4rem + 14px)}
+.btn.pri.hcta{transition:box-shadow .2s,border-color .2s}
+.nv-chip.c1{left:-4%;top:8%}.nv-chip.c2{right:-6%;top:auto;bottom:25%}.nv-chip.c3{left:0;bottom:3%}
+#app>.nv-hero,#app>.nv-hero~*,#app>.grid{animation:none}
+/* cabeçalho sempre em uma linha */
+header,#nav{flex-wrap:nowrap}
+/* cards */
+.card[hidden]{display:none}
+.grid>.empty{grid-column:1/-1}
+.card .ct{margin:0;font-size:1rem;line-height:1.3;font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ctb{cursor:pointer;border-radius:4px}.ctb:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.card .in>.price{margin-top:auto}
+.card.fruit .ph{background:radial-gradient(circle at 50% 58%,color-mix(in srgb,var(--sky) 20%,transparent),transparent 62%),#04141a}
+.card.fruit .ph img{object-fit:contain;background:none}
+.card:not(:hover) .fxl,.card:not(:hover) .fxl::before,.card:not(:hover) .fxl::after,.card:not(:hover) .fxr{animation-play-state:paused!important}
+/* raridade (cores do jogo) */
+.card.tilt[data-rar],.card.tilt[data-rar]:hover{border-color:var(--rar);box-shadow:0 0 0 1px var(--rar)}
+.tag.rar{background:color-mix(in srgb,var(--rar) 28%,#031116);border:1px solid var(--rar);color:#fff;font-weight:700}
+/* carregando */
+.sk-card{pointer-events:none}
+.sk{display:block;background:#ffffff12;border-radius:8px}
+.sk-ph{aspect-ratio:16/10;border-radius:0}
+.sk-h2{width:min(240px,60%);height:1.6rem;margin:0 0 14px}
+.sk-sh{position:absolute;inset:0;z-index:5;pointer-events:none;background:linear-gradient(100deg,transparent 25%,#ffffff14 50%,transparent 75%);transform:translateX(-100%)}
+/* produto voando para a sacola */
+.fly{position:fixed;z-index:130;object-fit:cover;border-radius:16px;pointer-events:none;box-shadow:0 14px 34px #000b,0 0 0 2px var(--sky)}
+@media(max-width:900px){.nv-orb{width:min(320px,78vw);margin-top:6px}}
+@media(max-width:560px){header{padding:10px 4vw;gap:8px}.brand{font-size:0;gap:0}.brand img{height:40px}.nv-hero{padding:14px 0 26px}}
+@media(max-width:420px){header .vipb{display:none}}
+/* =====================================================================
+   v11 – sem cara de IA: cores do logo, Barlow, sem brilho, sem vidro (dez/2026)
+   Os temas de data (Natal etc.) continuam trocando --sky, --or, --panel...
+   ===================================================================== */
+:root{--bg:#060d1f;--bgc:#060d1f;--bgc2:#0a1530;--panel:#0c1a36;--panel2:#11234a;--line:#1f3a70;--sky:#3b8cff;--onsky:#021a3a;--or:#ff3b4e;--txt:#eef3ff;--mut:#93a6c8;--hdr:#060d1f;
+--fd:"Barlow Condensed","Arial Narrow",sans-serif;--fb:"Barlow",system-ui,sans-serif;
+--k-teal:var(--sky);--k-line:var(--line);--k-txt:var(--txt);--k-mut:var(--mut);--k-amber:var(--star);--k-glass:var(--panel)}
+html{background:var(--bgc)}
+body{font-family:var(--fb);color:var(--txt);font-size:1.02rem}
+body::before{background:var(--bgc)}
+body::after{display:none}
+h1,h2,h3{font-family:var(--fd);letter-spacing:0;text-shadow:none;text-wrap:balance}
+h1{font-weight:800;font-size:clamp(2.4rem,5.4vw,4.1rem);line-height:.98}
+h2{font-weight:700;font-size:clamp(1.55rem,2.4vw,1.9rem);line-height:1.05}
+p,.sub,li{text-wrap:pretty}
+.sub{color:var(--mut)}
+header{background:var(--hdr);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;border-bottom:1px solid var(--line)}
+.brand{font-family:var(--fd);font-weight:800;font-size:1.4rem;letter-spacing:0;gap:0}.brand img{filter:none;margin-right:10px}
+/* botões e campos: cor chapada, sem degradê nem brilho */
+.btn{background:var(--panel2);border:1px solid var(--line);color:var(--txt);backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:10px;font-weight:600;box-shadow:none}
+.btn:hover,.btn:not(:disabled):hover{border-color:var(--sky);box-shadow:none}
+.btn.pri{background:var(--sky);border-color:var(--sky);color:var(--onsky);box-shadow:none;font-weight:700}
+.btn.pri:hover,.btn.pri:not(:disabled):hover{background:color-mix(in srgb,var(--sky) 82%,#fff);box-shadow:none;transform:none}
+input,textarea,select{background:var(--bg);border:1px solid var(--line);border-radius:10px;color:var(--txt)}
+input:focus,textarea:focus,select:focus{border-color:var(--sky);box-shadow:0 0 0 3px color-mix(in srgb,var(--sky) 25%,transparent)}
+:focus-visible{outline:2px solid var(--sky)}
+.chip{background:transparent;border:1px solid var(--line);color:var(--txt)}.chip.on{background:var(--sky);border-color:var(--sky);color:var(--onsky);box-shadow:none}
+.badges span{background:var(--panel2);border:1px solid var(--line)}
+.tag{background:var(--panel2)}
+/* topo */
+.nv-hero{grid-template-columns:1.2fr .8fr;align-items:center}
+.nv-hero .sub{font-size:1.1rem;max-width:44ch}
+.facts{list-style:none;margin:20px 0 4px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,max-content));gap:12px clamp(16px,3vw,36px)}
+.facts li{display:grid;align-content:start;max-width:17ch;font-size:.9rem;line-height:1.3;color:var(--mut)}
+.facts b{font-family:var(--fd);font-weight:800;font-size:1.6rem;line-height:1.05;color:var(--txt)}
+.nv-orb{width:min(400px,100%);aspect-ratio:auto}
+.nv-orb::before{display:none}
+.nv-orb .hero-logo{position:static;width:100%;margin:0;filter:none}
+/* cards: superfície chapada, borda fina */
+.card.tilt{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:none}
+.card.tilt::before{display:none}
+.card.tilt:hover,.card.tilt.hot{border-color:var(--sky);box-shadow:0 18px 40px #0009}
+.card .ct{font-family:var(--fb);font-weight:700;font-size:1.02rem}
+.price{font-family:var(--fd);font-weight:800;font-size:1.55rem;color:var(--star);text-shadow:none;background:none;-webkit-text-fill-color:currentColor;font-variant-numeric:tabular-nums}
+.ofr{background:#e8283c;color:#fff;box-shadow:none}
+.card.fruit .ph{background:var(--panel2)}
+/* janelas e aviso de regras: sem vidro, sem halo, sem cartões "✓" flutuando */
+.modal,.gate{background:#02050de6;backdrop-filter:none;-webkit-backdrop-filter:none}
+.modal .box,.gate-box{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 30px 80px #000c}
+.modal:not(#pfm) .box::before,.gate-box::before,.modal:has(.nv-authmark)::before,.modal:has(.nv-authmark)::after,.gate::before,.gate::after{display:none}
+.gate-box .rules{scrollbar-color:var(--line) transparent}
+.acc{background:var(--panel2);border:1px solid var(--line)}
+/* botão Fechar no canto (uma regra .btn{position:relative} posterior o jogava por cima do título) */
+.gal img{border:1px solid var(--line);box-shadow:0 8px 22px #0008}
+.btn.x{position:absolute;top:12px;right:12px;z-index:3}.modal .box>.x+h2,.modal .box>.x+h3{padding-right:84px}
+footer{color:var(--mut)}
+.menu-btn{background:var(--panel2);border:1px solid var(--line);box-shadow:none}
+#aur{display:none}
+.card .price{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px;font-size:clamp(1.25rem,4.6vw,1.55rem)}.card .price .old{margin-right:0}
+/* efeito do anúncio (Premium etc.) só aparece no hover; parado no meio parecia defeito */
+.card .fxl{transition:opacity .3s}.card:not(:hover) .fxl{opacity:0}
+@media(max-width:900px){.nv-hero{grid-template-columns:1fr}.nv-orb{display:none}}
+@media(max-width:560px){.brand{font-size:0;gap:0}.facts li{font-size:.82rem}.facts b{font-size:1.35rem}}
 </style>
 </head>
 <body>
@@ -539,7 +612,6 @@ footer{color:var(--k-mut)}
   <div class="brand" onclick="go('home')"><img src="logo.png" alt="OlipeStore" height="46">Olipe<b>Store</b></div>
   <div id="nav" class="row"></div>
 </header>
-<div class="nv-float" aria-hidden="true"><i class="nv-doc d1"></i><i class="nv-doc d2"></i><i class="nv-doc d3"></i><i class="nv-doc d4"></i><i class="nv-doc d5"></i></div>
 <main id="app"></main>
 <footer>OlipeStore • Compra segura • Suporte pelo chat do pedido • <a href="#" onclick="go('rules');return false">Regras e diretrizes</a> • <a href="#" onclick="toggleLite();return false">⚡ Modo leve</a></footer>
 <div id="layer"></div><div id="lbx"></div><div id="dr" class="dr" onclick="if(event.target===this)closeMenu()"></div>
@@ -574,7 +646,7 @@ let FXMODE = "auto"; try { FXMODE = localStorage.getItem("olipe_fx") || "auto"; 
 const isLite = () => FXMODE === "lite" || FXMODE === "off" || (FXMODE === "auto" && !!(navigator.connection?.saveData || (navigator.deviceMemory && navigator.deviceMemory <= 4) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4)));
 function applyPerf(){ const h = document.documentElement; h.classList.toggle("lite", isLite()); h.classList.toggle("fxoff", FXMODE === "off"); h.classList.toggle("touch", !matchMedia("(hover:hover) and (pointer:fine)").matches); }
 applyPerf();
-function setFx(v){ FXMODE = v; try { localStorage.setItem("olipe_fx", v); } catch (e) {} applyPerf(); if (window.FXE) FXE.set(FXE.cur); toast("Efeitos: " + ({auto:"automático", full:"completo", lite:"leve", off:"desligado"}[v])); }
+function setFx(v){ FXMODE = v; try { localStorage.setItem("olipe_fx", v); } catch (e) {} applyPerf(); if (window.FXE) FXE.set(FXE.cur); if (window.MO) MO.refresh(); toast("Efeitos: " + ({auto:"automático", full:"completo", lite:"leve", off:"desligado"}[v])); }
 function toggleLite(){ setFx(document.documentElement.classList.contains("lite") ? "full" : "lite"); }
 // observa mudanças só quando entram elementos novos (e no máximo 1x por quadro), em vez de a cada texto que muda
 function watch(fn){ let q = 0; new MutationObserver(m => { if (q || !m.some(x => [...x.addedNodes].some(n => n.nodeType === 1))) return; q = requestAnimationFrame(() => { q = 0; fn(); }); }).observe(document.body, {childList:true, subtree:true}); }
@@ -643,7 +715,9 @@ function gateRules(){
 }
 function acceptGate(){
   try { sessionStorage.setItem(RULES_KEY, "1"); } catch (e) {}
-  $("#gate")?.remove(); document.body.style.overflow = "";
+  const g = $("#gate"); if (!g || g.dataset.out) return; g.dataset.out = 1;
+  const fin = () => { g.remove(); document.body.style.overflow = ""; dispatchEvent(new Event("olipe:gate")); };
+  window.MO ? MO.gateOut(g, fin) : fin();
 }
 // Aviso antes de comprar
 function askBuy(id){
@@ -734,6 +808,22 @@ function msgWho(m, mine){
   const nm = mine ? me.name : (pr?.name || m.sender_name || "Vendedor");
   const label = mine ? "Você" : pr?.role ? esc(m.sender_name || "Equipe") + (pr.name && pr.name !== m.sender_name ? " · " + esc(pr.name) : "") : esc(nm);
   return `<span class="pl" onclick="openProfile('${m.sender}')" title="Ver perfil">${avatar(mine ? me.avatar : pr?.avatar_url, nm, 20)}${label}</span>${tagsH(mine ? me.tags : pr?.tags)}`;
+}
+// Foto do anúncio: até 1200 px no lado maior, em WebP (leve e mantém o fundo transparente das frutas).
+// Se o navegador não gerar WebP, ou se a versão nova ficar maior, envia a foto original.
+function toProductBlob(file, max = 1200){
+  return new Promise(res => {
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type)) return res(file);
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement("canvas");
+      c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+      c.toBlob(b => res(b && b.type === "image/webp" && b.size < file.size ? b : file), "image/webp", .86);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); res(file); };
+    img.src = url;
+  });
 }
 function toAvatarBlob(file, size = 320){
   return new Promise((res, rej) => {
@@ -956,8 +1046,20 @@ async function adminGaps(){
 async function delGap(id){ const { error } = await sb.from("support_gaps").delete().eq("id", id); if (error) toast(error.message); adminGaps(); }
 async function clearGaps(){ if (!confirm("Apagar todas?")) return; const { error } = await sb.from("support_gaps").delete().gt("id", 0); if (error) toast(error.message); adminGaps(); }
 
+// Vitrine da última visita guardada no aparelho (7 dias): aparece na hora e é trocada assim que os produtos novos chegam
+const VC_KEY = "olipe_vitrine_v1";
+function vitrineSalva(){ try { const c = JSON.parse(localStorage.getItem(VC_KEY) || "null"); if (c && Array.isArray(c.p) && c.p.length && Date.now() - c.t < 7 * 864e5) return c; } catch (e) {} return null; }
+function salvarVitrine(){ try { localStorage.setItem(VC_KEY, JSON.stringify({t:Date.now(), p:products, r:rv})); } catch (e) {} }
+let productsReady = null;
 async function init(){
   gateRules();
+  if (view === "home" && !$("#app").firstElementChild){
+    const c = vitrineSalva();
+    // desenha logo depois que o script inteiro carregar (antes da 1ª pintura), quando tudo que os cards usam já existe
+    if (c){ products = c.p; rv = c.r || {}; queueMicrotask(() => { if (view === "home") home(); }); }
+    else homeSkeleton(); // sem visita anterior: cards "fantasma" até os produtos chegarem
+  }
+  productsReady = loadProducts().catch(e => console.error(e));
   // Não chamar o Supabase direto dentro do listener (trava o login salvo); por isso o setTimeout.
   sb.auth.onAuthStateChange((event, s) => { if (["SIGNED_IN","SIGNED_OUT","USER_UPDATED"].includes(event)) setTimeout(() => setUser(s?.user), 0); });
   let u = null;
@@ -975,7 +1077,7 @@ async function setUser(u){
       if (!me.name) me.name = user.email.split("@")[0];
       await loadMyTags(); claimRef();
     }
-    await loadProducts();
+    if (productsReady){ await productsReady; productsReady = null; } else await loadProducts();
     await loadMyOrders();
   } catch (e) { console.error(e); }
   if (!user && ["orders","admin","profile","settings","wallet"].includes(view)) view = "home";
@@ -992,8 +1094,9 @@ async function loadProducts(){
     sb.from("products").select("*").order("created_at", {ascending:false}),
     sb.from("reviews").select("product_id,stars")]);
   if (error) console.error(error);
-  products = (data || []).map(p => ({...p, images:p.images || [], stock:p.stock ?? 1, category:p.category || "Contas", featured:!!p.featured && (!p.featured_until || new Date(p.featured_until) > new Date())}));
+  products = (data || []).map(p => ({...p, title:String(p.title ?? "").replace(/[\s\-–—]+$/, ""), images:p.images || [], stock:p.stock ?? 1, category:p.category || "Contas", featured:!!p.featured && (!p.featured_until || new Date(p.featured_until) > new Date())}));
   rv = {}; (r || []).forEach(x => (rv[x.product_id] ??= []).push(x.stars));
+  if (!error) salvarVitrine();
 }
 
 function render(){
@@ -1008,14 +1111,32 @@ function render(){
 }
 
 /* ---------- Vitrine ---------- */
-function home(){
-  const rec = recommendFor();
-  $("#app").innerHTML = `<section class="hero nv-hero"><div><h1>Contas e frutas de Blox Fruits<span>prontas para jogar.</span></h1>
+// O topo é montado uma vez e reaproveitado quando os produtos chegam: não pisca e a animação de entrada não se repete.
+function heroH(){
+  return `<section class="hero nv-hero"><div><h1><span class="h1a">Contas e frutas de Blox Fruits</span> <span class="h1b">prontas para jogar</span></h1>
   <p class="sub">Escolha, pague por Pix e acompanhe tudo pelo chat com o vendedor.</p>
-  ${storeRating()}<div class="badges"><span>Compra segura</span><span>Entrega rápida</span><span>Produtos de qualidade</span><span>Suporte pelo chat</span></div><div class="row"><button class="btn pri" onclick="go('shop')">Ver produtos</button></div></div><div class="nv-orb"><i class="ring r1"></i><i class="ring r2"></i><img class="hero-logo" src="logo.png" alt="OlipeStore"><div class="nv-chip c1"><b>✓</b>Pix confirmado</div><div class="nv-chip c2"><b>✓</b>Chat com o vendedor</div><div class="nv-chip c3"><b>✓</b>Entrega na conta</div></div></section>
-  ${featuredH()}
+  <div class="hrate" data-n="${Object.values(rv).flat().length}">${storeRating()}</div><ul class="facts"><li><b>24 h</b>para entregar contas e itens</li><li><b>6h–0h</b>atendimento todos os dias</li><li><b>Pix</b>pedido liberado após a confirmação</li></ul><div class="row"><button class="btn pri hcta" onclick="go('shop')">Ver produtos</button></div></div><div class="nv-orb" aria-hidden="true"><img class="hero-logo" src="logo.png" alt=""></div></section>`;
+}
+// Cards "fantasma" com o formato dos cards reais, enquanto os produtos carregam (a página não pula quando eles chegam)
+const skelH = n => Array.from({length:n}, () => `<div class="card tilt sk-card" aria-hidden="true"><div class="ph"><span class="sk sk-ph"></span></div><div class="in"><div class="row" style="gap:6px"><span class="sk" style="width:76px;height:21px;border-radius:99px"></span><span class="sk" style="width:62px;height:21px;border-radius:99px"></span></div><span class="sk" style="width:88%;height:1rem"></span><span class="sk" style="width:56%;height:1rem"></span><span class="sk" style="width:46%;height:1.4rem;margin-top:auto"></span><span class="sk" style="height:32px;border-radius:10px"></span></div><i class="sk-sh"></i></div>`).join("");
+function homeSkeleton(){
+  $("#app").innerHTML = heroH() + `<section style="margin-bottom:22px" aria-busy="true" aria-label="Carregando produtos"><span class="sk sk-h2"></span><div class="grid">${skelH(4)}</div></section>`;
+}
+function home(){
+  eagerLeft = 4;
+  const rec = recommendFor(), app = $("#app");
+  const rest = `${featuredH()}
   ${rec.length ? `<section style="margin-bottom:22px"><h2>Recomendado para você</h2><p class="sub" style="margin:-6px 0 12px">Com base no que você já comprou na loja.</p><div class="grid">${rec.map(card).join("")}</div></section>` : ""}
   ${allH()}`;
+  const hero = app.querySelector(":scope > .nv-hero");
+  if (!hero){ app.innerHTML = heroH() + rest; app._rest = rest; return; }
+  const r = hero.querySelector(".hrate"), n = String(Object.values(rv).flat().length);
+  if (r && r.dataset.n !== n){ r.dataset.n = n; r.innerHTML = storeRating(); }
+  if (app._rest === rest) return;
+  const seen = new Set([...app.querySelectorAll('.card[data-mo="1"]')].map(c => c.dataset.id));
+  [...app.children].forEach(c => { if (c !== hero) c.remove(); });
+  hero.insertAdjacentHTML("afterend", rest); app._rest = rest;
+  if (seen.size) app.querySelectorAll(".card[data-id]").forEach(c => { if (seen.has(c.dataset.id)) c.dataset.mo = "1"; });
 }
 function allH(){
   // Todos os produtos: disponíveis primeiro, depois reservados/vendidos (mantém a ordem mais recente dentro de cada grupo)
@@ -1050,14 +1171,25 @@ function recommendFor(){
 function shopView(){
   $("#app").innerHTML = `<h1>Todos os produtos</h1><p class="sub">Pesquise e filtre por categoria.</p>
   <div class="bar"><input id="q" type="search" placeholder="Pesquisar contas, frutas, Magma, Ice..." value="${esc(q)}" oninput="q=this.value;list()" aria-label="Pesquisar">
-  ${["Todas",...CATS].map(c => `<button class="chip ${cat===c?"on":""}" onclick="cat='${c}';shopView()">${c}</button>`).join("")}</div>
+  ${["Todas",...CATS].map(c => `<button class="chip ${cat===c?"on":""}" data-c="${c}" aria-pressed="${cat===c}" onclick="setCat('${c}')">${c}</button>`).join("")}</div>
   <div id="list" class="grid"></div>`;
+  list(true);
+}
+// Filtrar não redesenha a página: os cards só se reorganizam, deslizando (GSAP Flip)
+function setCat(c){
+  cat = c;
+  document.querySelectorAll(".bar .chip").forEach(b => { const on = b.dataset.c === c; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
   list();
 }
-function list(){
-  const t = norm(q);
-  const a = products.filter(p => (cat==="Todas" || p.category===cat) && (!t || norm(`${p.title} ${p.description} ${p.category}`).includes(t)));
-  $("#list").innerHTML = a.map(card).join("") || `<p class="empty">Nenhum resultado${q?` para "${esc(q)}"`:""}. Tente outra palavra.</p>`;
+function list(first){
+  const el = $("#list"); if (!el) return;
+  const t = norm(q), ok = p => (cat==="Todas" || p.category===cat) && (!t || norm(`${p.title} ${p.description} ${p.category}`).includes(t));
+  if (first || !el.querySelector(".empty")){ eagerLeft = 4; el.innerHTML = products.map(card).join("") + `<p class="empty" hidden></p>`; }
+  const st = first ? null : window.MO?.flipState(el);
+  let n = 0;
+  el.querySelectorAll(".card[data-id]").forEach(c => { const p = products.find(x => x.id === c.dataset.id), v = !!p && ok(p); c.hidden = !v; n += v; });
+  const em = el.querySelector(".empty"); em.hidden = n > 0; em.textContent = `Nenhum resultado${q ? ` para "${q}"` : ""}. Tente outra palavra.`;
+  if (st) MO.flip(st, el);
 }
 function rulesView(){
   $("#app").innerHTML = `<h1>Regras e diretrizes</h1><p class="sub">Leia com atenção. Ao comprar na OlipeStore você declara estar ciente de tudo abaixo.</p><div class="rules" style="max-width:760px">${rulesBlock(PAGES.map(pg => pg.id))}</div>`;
@@ -1084,13 +1216,16 @@ async function savePass(){
   if (error){ el.textContent = error.message; return; }
   toast("Senha alterada com sucesso");
 }
+// Raridade com as cores do jogo. Só aparece depois que a coluna "rarity" existir na tabela products (veja o formulário do anúncio).
+let eagerLeft = 0;   // quantas fotos de card ainda carregam com prioridade (as primeiras da tela)
+const RAR = {comum:["Comum", "#c3ccd3"], incomum:["Incomum", "#4ea8ff"], rara:["Rara", "#a66bff"], lendaria:["Lendária", "#ff5cc8"], mitica:["Mítica", "#ff4a4a"]};
 function card(p){
-  const r = rating(p.id);
+  const r = rating(p.id), rr = RAR[p.rarity], eager = eagerLeft > 0 && eagerLeft--;
   const off = Number(p.old_price) > Number(p.price) ? Math.round(100 - Number(p.price) / Number(p.old_price) * 100) : 0;
-  return `<article class="card tilt${p.category === "Frutas" ? " fruit" : ""}${FXN[p.fx] ? " fx-" + p.fx : ""}" onclick="openProduct('${p.id}')">${FXN[p.fx] ? `<span class="fxl"></span><span class="fxr">${FXN[p.fx]}</span>` : ""}<div class="ph">${off ? `<span class="ofr">-${off}%</span>` : ""}${p.images[0] ? `<img src="${esc(p.images[0])}" alt="${esc(p.title)}" loading="lazy" decoding="async" width="400" height="250">` : `<img alt="">`}${p.images.length>1 ? `<span class="cnt">${p.images.length} fotos</span>` : ""}</div>
-  <div class="in"><div class="row" style="gap:6px"><span class="tag ${p.status}">${ST[p.status]}</span>${p.status==="available" && p.stock>1 ? `<span class="tag">${p.stock} unidades</span>` : ""}</div>
-  <strong>${esc(p.title)}</strong>
-  <div class="stars">${r ? `${stars(r.avg)} <small>${r.avg.toFixed(1)} (${r.n})</small>` : `<small>Sem avaliações</small>`}</div>${priceH(p)}${p.status === "available" && p.stock > 0 ? `<button class="btn sm cadd" onclick="event.stopPropagation();cartAdd('${p.id}')">+ Sacola</button>` : ""}</div></article>`;
+  return `<article class="card tilt${p.category === "Frutas" ? " fruit" : ""}${FXN[p.fx] ? " fx-" + p.fx : ""}" data-id="${esc(p.id)}"${rr ? ` data-rar style="--rar:${rr[1]}"` : ""} onclick="openProduct('${p.id}')">${FXN[p.fx] ? `<span class="fxl"></span><span class="fxr">${FXN[p.fx]}</span>` : ""}<div class="ph">${off ? `<span class="ofr">-${off}%</span>` : ""}${p.images[0] ? `<img src="${esc(p.images[0])}" alt="${esc(p.title)}" loading="${eager ? "eager" : "lazy"}"${eager ? ' fetchpriority="high"' : ""} decoding="async" width="400" height="250">` : `<img alt="">`}${p.images.length>1 ? `<span class="cnt">${p.images.length} fotos</span>` : ""}</div>
+  <div class="in"><div class="row" style="gap:6px"><span class="tag ${p.status}">${ST[p.status]}</span>${rr ? `<span class="tag rar">${rr[0]}</span>` : ""}${p.status==="available" && p.stock>1 ? `<span class="tag">${p.stock} unidades</span>` : ""}</div>
+  <h3 class="ct"><span class="ctb" role="button" tabindex="0" onclick="event.stopPropagation();openProduct('${p.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();openProduct('${p.id}')}">${esc(p.title)}</span></h3>
+  ${r ? `<div class="stars">${stars(r.avg)} <small>${r.avg.toFixed(1)} (${r.n})</small></div>` : ""}${priceH(p)}${p.status === "available" && p.stock > 0 ? `<button class="btn sm cadd" onclick="event.stopPropagation();cartAdd('${p.id}',this)">+ Sacola</button>` : ""}</div></article>`;
 }
 function openProduct(id){
   const p = products.find(x => x.id === id), ok = p.status === "available" && p.stock > 0;
@@ -1098,7 +1233,7 @@ function openProduct(id){
   <div class="gal">${p.images.map((u,i) => `<img src="${esc(u)}" alt="Foto ${i+1} de ${esc(p.title)}" tabindex="0" onclick="lb('${p.id}',${i})" onkeydown="if(event.key==='Enter')lb('${p.id}',${i})">`).join("")}</div>
   <p style="white-space:pre-wrap">${esc(p.description)}</p><div class="pbox">${Number(p.old_price) > Number(p.price) ? `<span class="ofr in-box">-${Math.round(100 - Number(p.price) / Number(p.old_price) * 100)}%</span>` : ""}${priceH(p)}</div>
   ${ok ? `<label for="cp">Cupom de desconto (opcional)</label><div class="row" style="flex-wrap:nowrap"><input id="cp" placeholder="Digite o cupom" autocomplete="off" style="text-transform:uppercase"><button class="btn" onclick="quote('${p.id}')">Aplicar</button></div>` : ""}<div id="qt" class="ok-t" style="margin-top:8px"></div>
-  <div class="row" style="margin:14px 0"><button class="btn pri" ${ok?"":"disabled"} onclick="askBuy('${p.id}')">Comprar${p.stock>1?" 1 unidade":""}</button>${ok ? `<button class="btn" onclick="cartAdd('${p.id}')">🛍 Adicionar à sacola</button>` : ""}<button class="btn" onclick="shareModal('${p.id}')">📣 Divulgar</button></div><div id="msg" class="err"></div>${related(p)}<div id="revs"></div>`);
+  <div class="row" style="margin:14px 0"><button class="btn pri" ${ok?"":"disabled"} onclick="askBuy('${p.id}')">Comprar${p.stock>1?" 1 unidade":""}</button>${ok ? `<button class="btn" onclick="cartAdd('${p.id}',this)">🛍 Adicionar à sacola</button>` : ""}<button class="btn" onclick="shareModal('${p.id}')">📣 Divulgar</button></div><div id="msg" class="err"></div>${related(p)}<div id="revs"></div>`);
   if (FXN[p.fx]) $("#layer .box")?.classList.add("fx-" + p.fx);
   loadRevs(id);
   if (ok && user) quote(id, true);
@@ -1467,6 +1602,7 @@ function productForm(id){
   <div style="flex:1"><label>${id ? "Quantidade em estoque" : "Quantidade de unidades"}</label><input id="f_q" type="number" min="0" step="1" value="${p.stock}"></div>
   <div style="flex:1"><label>Status</label><select id="f_s">${["available","reserved","sold"].map(s => `<option value="${s}" ${p.status===s?"selected":""}>${ST[s]}</option>`).join("")}</select></div></div>
   <label for="f_fx">Efeito do anúncio</label><select id="f_fx" onchange="fxPrev(this.value)">${fxOpts(p.fx)}</select><div id="fxp" style="margin:8px 0">${FXN[p.fx] ? `<div class="fxban fx-${p.fx}"><span class="fxl"></span><b>${FXN[p.fx]}</b></div>` : ""}</div>
+  ${products.some(x => "rarity" in x) ? `<label for="f_r">Raridade (cor da borda do card)</label><select id="f_r"><option value="">Nenhuma</option>${Object.entries(RAR).map(([k, [n]]) => `<option value="${k}" ${p.rarity === k ? "selected" : ""}>${n}</option>`).join("")}</select>` : `<p class="sub" style="font-size:.8rem;margin:8px 0 0">Quer marcar a raridade (Comum, Rara, Mítica...) com a cor do jogo? Rode uma vez no Supabase: <code>alter table products add column rarity text;</code></p>`}
   <label style="display:flex;gap:8px;align-items:center;color:var(--txt);cursor:pointer"><input id="f_f" type="checkbox" style="width:auto" ${p.featured?"checked":""}> ⭐ Mostrar em Recomendados na página inicial</label>
   <label>Fotos (várias de uma vez; toque no × para remover)</label><div id="pf" class="pf"></div><input id="f_i" type="file" accept="image/*" multiple>
   ${id ? "" : `<p class="sub" style="font-size:.8rem;margin:8px 0 0">Se já existir um anúncio com o mesmo título, você poderá somar as unidades nele.</p>`}
@@ -1479,6 +1615,7 @@ async function saveProduct(id){
   try {
     const row = { title:$("#f_t").value.trim(), description:$("#f_d").value, price:parseFloat(String($("#f_p").value).replace(",", ".")), old_price:$("#f_o").value ? parseFloat(String($("#f_o").value).replace(",", ".")) : null, status:$("#f_s").value, category:$("#f_c").value, stock:Math.max(0, parseInt($("#f_q").value) || 0), featured:$("#f_f").checked };
     { const fxv = $("#f_fx")?.value || ""; if (fxv || products.some(x => "fx" in x)) row.fx = fxv || null; }
+    { const rs = $("#f_r"); if (rs) row.rarity = rs.value || null; }
     if (!row.title || !row.price) return fail("Preencha o título e o preço.");
     if (row.stock < 1 && row.status === "available") row.status = "sold";
     let merge = null;
@@ -1489,8 +1626,11 @@ async function saveProduct(id){
     const images = merge ? [...merge.images] : [...PF], files = [...$("#f_i").files];
     for (let i = 0; i < files.length; i++){
       btn.textContent = `Enviando foto ${i+1} de ${files.length}...`;
-      const f = files[i], path = `${Date.now()}-${i}-${f.name.replace(/[^\w.]/g,"_")}`;
-      const { error } = await sb.storage.from("products").upload(path, f);
+      const f0 = files[i], f = await toProductBlob(f0), base = `${Date.now()}-${i}-${f0.name.replace(/[^\w.]/g,"_")}`;
+      let path = f === f0 ? base : base.replace(/\.\w+$/, "") + ".webp";
+      // nome único por envio: a foto pode ficar 1 ano no cache do navegador
+      let { error } = await sb.storage.from("products").upload(path, f, {contentType:f.type || undefined, cacheControl:"31536000"});
+      if (error && f !== f0){ path = base; ({ error } = await sb.storage.from("products").upload(path, f0, {cacheControl:"31536000"})); }
       if (error) return fail("Erro ao enviar foto: " + error.message);
       images.push(sb.storage.from("products").getPublicUrl(path).data.publicUrl);
     }
@@ -1724,39 +1864,10 @@ try { const c = JSON.parse(localStorage.getItem("olipe_site") || "null"); if (c)
 applyTheme(SITE.theme); renderBar(); loadSite();
 (() => { const h = document.querySelector("header"); if (h) addEventListener("scroll", () => h.classList.toggle("sm", scrollY > 40), {passive:true}); })();
 
-/* ---------- Frutas pulando + faíscas ---------- */
-(() => {
-  const RM = {get matches(){ return matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("lite") || !matchMedia("(hover:hover) and (pointer:fine)").matches; }};
-  let last = 0;
-  const burst = (card) => {
-    if (RM.matches || Date.now() - last < 650) return; last = Date.now();
-    const ph = card.querySelector(".ph"); if (!ph) return;
-    card.classList.remove("jump"); void card.offsetWidth; card.classList.add("jump"); setTimeout(() => card.classList.remove("jump"), 760);
-    const cols = ["#ffd23f", "#ff9f1c", "#4cc9ff", "#ffffff"];
-    for (let i = 0; i < 9; i++) {
-      const e = document.createElement("i"), a = Math.PI * 2 * i / 9 + Math.random() * .5, d = 40 + Math.random() * 34;
-      e.className = "sp"; e.style.cssText = `--x:50%;--y:58%;--c:${cols[i % 4]};--dx:${Math.cos(a) * d}px;--dy:${Math.sin(a) * d - 12}px;--r:${(Math.random() * 240 - 120) | 0}deg`;
-      ph.append(e); setTimeout(() => e.remove(), 800);
-    }
-  };
-  document.addEventListener("pointerenter", e => { const c = e.target.closest?.(".card.fruit"); if (c && e.pointerType === "mouse") burst(c); }, true);
-  document.addEventListener("pointerdown", e => { const c = e.target.closest?.(".card.fruit"); if (c && e.pointerType !== "mouse") burst(c); }, {passive:true});
-  // frutinhas quicando no banner da página inicial (usa as fotos das suas frutas cadastradas)
-  const spots = [["4%","12%",70,"1.9s","0s"], ["44%","64%",58,"2.2s","-.7s"], ["90%","10%",64,"2s","-1.1s"], ["52%","6%",50,"2.4s","-.4s"], ["2%","66%",52,"2.1s","-1.5s"]];
-  const fill = () => {
-    const h = document.querySelector(".hero:not([data-f])"); if (!h || typeof products === "undefined") return;
-    const fr = products.filter(p => p.category === "Frutas" && p.images && p.images[0]).sort(() => Math.random() - .5).slice(0, spots.length);
-    if (!fr.length) return; h.dataset.f = 1;
-    fr.forEach((p, i) => { const im = document.createElement("img"), [l, t, sz, dur, dl] = spots[i];
-      im.className = "hfruit"; im.src = p.images[0]; im.alt = ""; im.loading = "lazy"; im.style.cssText = `--l:${l};--t:${t};--s:${sz}px;--dur:${dur};--dl:${dl}`; h.append(im); });
-  };
-  watch(fill); fill();
-})();
-
-/* ---------- Efeito 3D dos cards (CSS + JS puro) ---------- */
+/* ---------- Efeito 3D das fotos da galeria (os cards usam o GSAP, no módulo v10) ---------- */
 (() => {
   const RM = matchMedia("(prefers-reduced-motion: reduce)");
-  const sel = ".card.tilt, .gal img";
+  const sel = ".gal img";
   let raf = 0;
   const setTilt = (el, e) => {
     const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
@@ -1777,18 +1888,11 @@ applyTheme(SITE.theme); renderBar(); loadSite();
   document.addEventListener("pointerout", e => { const el = e.target.closest?.(sel); if (el && !el.contains(e.relatedTarget)) reset(el); }, {passive:true});
   document.addEventListener("pointerup", e => { if (e.pointerType !== "mouse") document.querySelectorAll(".hot").forEach(reset); }, {passive:true});
   document.addEventListener("pointercancel", () => document.querySelectorAll(".hot").forEach(reset), {passive:true});
-  // entrada animada ao rolar + brilho que passa uma vez
-  const io = "IntersectionObserver" in window ? new IntersectionObserver(es => {
-    let n = 0;
-    es.forEach(en => { if (!en.isIntersecting) return; const c = en.target; io.unobserve(c);
-      setTimeout(() => { c.classList.add("seen", "sweep"); setTimeout(() => c.classList.remove("sweep"), 1200); }, Math.min(n++, 8) * 70); });
-  }, {threshold:.12}) : null;
-  const scan = () => document.querySelectorAll(".card.tilt:not(.seen):not([data-o])").forEach(c => { c.dataset.o = 1; io ? io.observe(c) : c.classList.add("seen"); });
-  watch(scan); scan();
 })();
 
 
 /* ===== v9: motor de efeitos ULTRA (1 canvas, brilho aditivo, mouse interativo, fogos, morcegos, corações, confete...) ===== */
+/* v10: o fundo de partículas fica atrás do conteúdo, mais ralo, sem emojis, clarões, rastro do mouse nem explosão no clique */
 window.FXE = (() => {
   const TAU = 6.2832, R = (a, b) => a + Math.random() * (b - a), pk = a => a[(Math.random() * a.length) | 0];
   const mkEl = (tag, id) => { let e = document.getElementById(id); if (!e){ e = document.createElement(tag); e.id = id; e.setAttribute("aria-hidden", "true"); document.body.append(e); } return e; };
@@ -1837,7 +1941,7 @@ window.FXE = (() => {
     g.font = Math.floor(s * D) + 'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(e, z / 2, z / 2); return sp[k] = c; };
   const spark = (x, y, c, o) => { if (SP.length > (isLite() ? 160 : 520)) return; SP.push(Object.assign({x, y, vx:R(-40, 40), vy:R(-40, 40), life:1, max:1, c, s:R(4, 8), g:0, dr:.97}, o)); };
   const burst = (x, y, n, o) => { const pal = CFG ? CFG.pal : C.padrao.pal; for (let i = 0; i < n; i++){ const a = TAU * i / n + R(-.2, .2), v = R(70, 260) * (o && o.f || 1); const L = R(.6, 1.2); spark(x, y, pk(pal), {vx:Math.cos(a) * v, vy:Math.sin(a) * v - 30, life:L, max:L, s:R(5, 9), g:180, dr:.96}); } };
-  const q = () => FXMODE === "full" ? 1 : isLite() ? .38 : (innerWidth < 720 ? .6 : 1);
+  const q = () => (FXMODE === "full" ? 1 : isLite() ? .38 : (innerWidth < 720 ? .6 : 1)) * .55;
   function size(){ D = Math.min(devicePixelRatio || 1, isLite() ? 1 : 1.75); W = innerWidth; H = innerHeight; cv.width = W * D; cv.height = H * D; cx.setTransform(D, 0, 0, D, 0, 0); sp = {}; }
   function mk(l, init){
     const p = {l, x:R(0, W), y:init ? R(0, H) : ((l.d || 1) > 0 ? -40 : H + 40), s:R(...l.s), v:l.v ? R(...l.v) : 0, a:R(0, TAU), r:R(0, TAU), vr:R(-2.2, 2.2), c:l.c ? pk(l.c) : "#ffffff", e:l.e ? pk(l.e) : 0, z:R(.4, 1), al:l.a ? R(...l.a) : 1, ph:R(0, TAU), tw:R(.6, 2.4)};
@@ -1845,7 +1949,7 @@ window.FXE = (() => {
     if (l.t === "bat"){ p.dir = Math.random() < .5 ? 1 : -1; p.x = p.dir > 0 ? -70 : W + 70; p.y = R(H * .08, H * .6); p.v = R(90, 170); p.wait = init ? R(0, 14) : R(7, 18); }
     return p;
   }
-  function build(){ LY = []; if (!CFG) return; const k = q(); CFG.L.forEach(l => { const n = Math.max(l.t === "bat" ? 1 : 2, Math.round(l.n * k)), a = []; for (let i = 0; i < n; i++) a.push(mk(l, true)); LY.push({l, a}); }); }
+  function build(){ LY = []; if (!CFG) return; const k = q(); CFG.L.filter(l => l.t !== "emoji" && l.t !== "orb").forEach(l => { const n = Math.max(l.t === "bat" ? 1 : 2, Math.round(l.n * k)), a = []; for (let i = 0; i < n; i++) a.push(mk(l, true)); LY.push({l, a}); }); }
   function heart(x, y, s, rot, col, al){ cx.save(); cx.translate(x, y); cx.rotate(rot); cx.scale(s / 16, s / 16); cx.globalAlpha = al; cx.fillStyle = col; cx.beginPath(); cx.moveTo(0, -4); cx.bezierCurveTo(0, -10, -8, -10, -8, -3); cx.bezierCurveTo(-8, 3, 0, 7, 0, 12); cx.bezierCurveTo(0, 7, 8, 3, 8, -3); cx.bezierCurveTo(8, -10, 0, -10, 0, -4); cx.fill(); cx.restore(); }
   function explode(x, y, c){ const n = isLite() ? 26 : 56, ring = Math.random() < .35; for (let i = 0; i < n; i++){ const a = TAU * i / n + R(-.04, .04), v = ring ? 190 : R(60, 240); const L = R(1, 1.8);
     spark(x, y, Math.random() < .25 ? "#ffffff" : c, {vx:Math.cos(a) * v, vy:Math.sin(a) * v, life:L, max:L, s:R(5, 9), g:95, dr:.982}); } fxo.style.background = ""; }
@@ -1900,7 +2004,6 @@ window.FXE = (() => {
     for (let i = SH.length - 1; i >= 0; i--){ const s = SH[i]; s.x += s.vx * dt; s.y += s.vy * dt; s.life -= dt; if (s.life <= 0){ SH.splice(i, 1); continue; }
       const gr = cx.createLinearGradient(s.x, s.y, s.x - s.vx * .14, s.y - s.vy * .14); gr.addColorStop(0, "#ffffff"); gr.addColorStop(1, "#ffffff00");
       cx.globalAlpha = Math.min(1, s.life * 2); cx.strokeStyle = gr; cx.lineWidth = 2.2; cx.lineCap = "round"; cx.beginPath(); cx.moveTo(s.x, s.y); cx.lineTo(s.x - s.vx * .14, s.y - s.vy * .14); cx.stroke(); }
-    if (CFG.bolt && (tBolt -= dt) < 0){ tBolt = R(...CFG.bolt); bolt(); }
     // faíscas (fogos, cliques, rastro do mouse)
     for (let i = SP.length - 1; i >= 0; i--){ const s = SP[i]; s.life -= dt; if (s.life <= 0){ SP.splice(i, 1); continue; }
       s.vx *= Math.pow(s.dr, dt * 60); s.vy = s.vy * Math.pow(s.dr, dt * 60) + s.g * dt; s.x += s.vx * dt; s.y += s.vy * dt;
@@ -1914,9 +2017,8 @@ window.FXE = (() => {
     const off = FXMODE === "off" || matchMedia("(prefers-reduced-motion: reduce)").matches;
     CFG = off ? null : C[nt]; SP.length = RK.length = SH.length = 0; tFw = 1; tSh = 3; tBolt = CFG && CFG.bolt ? R(...CFG.bolt) : 99;
     size(); cx.clearRect(0, 0, W, H); build();
-    rays.style.setProperty("--rc", C[nt].pal[0] + "26"); rays.classList.toggle("on", !off && nt !== "padrao" && !isLite());
+    rays.style.setProperty("--rc", C[nt].pal[0] + "26"); rays.classList.remove("on");
     if (changed && !off){ const w = document.createElement("div"); w.id = "tw"; w.style.setProperty("--c", getComputedStyle(document.documentElement).getPropertyValue("--sky").trim() || "#fff"); document.body.append(w); setTimeout(() => w.remove(), 1000); }
-    if (!off && !isLite() && TCR[nt]) TCR[nt].forEach((e, i) => { const s = document.createElement("span"); s.className = "tc " + "abcd"[i]; s.textContent = e; s.style.animationDelay = (-i * 1.3) + "s"; document.body.append(s); });
     if (CFG){ last = performance.now(); raf = requestAnimationFrame(frame); }
   }
   const api = {set, cur, burst:(x, y, n) => CFG && burst(x, y, n || 22)};
@@ -1924,13 +2026,10 @@ window.FXE = (() => {
   let lx = 0, ly = 0, mq = 0;
   addEventListener("pointermove", e => {
     if (e.pointerType !== "mouse" || !CFG) return; mx = e.clientX; my = e.clientY;
-    if (!mq && !isLite()){ mq = requestAnimationFrame(() => { mq = 0; mg.style.transform = `translate3d(${mx}px,${my}px,0)`; mg.classList.add("on"); }); }
-    if (!isLite() && Math.hypot(mx - lx, my - ly) > 9){ lx = mx; ly = my; const pal = CFG.pal; spark(mx + R(-3, 3), my + R(-3, 3), pk(pal), {vx:R(-24, 24), vy:R(-30, 12), life:.7, max:.7, s:R(4, 8), g:36, dr:.95}); }
   }, {passive:true});
   document.addEventListener("pointerleave", () => { mx = my = -999; mg.classList.remove("on"); }, true);
   addEventListener("pointerdown", e => {
     const b = e.target.closest?.(".btn,.chip"); if (b){ const r = b.getBoundingClientRect(), s = Math.max(r.width, r.height) * 2.2, i = document.createElement("span"); i.className = "rpl"; i.style.cssText = `width:${s}px;height:${s}px;left:${e.clientX - r.left - s / 2}px;top:${e.clientY - r.top - s / 2}px`; b.append(i); setTimeout(() => i.remove(), 700); }
-    if (CFG) burst(e.clientX, e.clientY, isLite() ? 8 : (b ? 16 : 22));
   }, {passive:true});
   let sq = 0; addEventListener("scroll", () => { if (sq) return; sq = requestAnimationFrame(() => { sq = 0; const m = document.documentElement.scrollHeight - innerHeight; spb.style.transform = `scaleX(${m > 0 ? Math.min(1, scrollY / m) : 0})`; }); }, {passive:true});
   document.addEventListener("visibilitychange", () => { if (!document.hidden && !raf && CFG){ last = performance.now(); raf = requestAnimationFrame(frame); } });
@@ -1961,17 +2060,18 @@ function cartClean(){
   if (CART.length !== n) toast("Alguns itens saíram da sacola: não estão mais disponíveis.");
   try { localStorage.setItem("olipe_cart", JSON.stringify(CART)); } catch (e) {} bagBtn();
 }
-function cartAdd(id){
+function cartAdd(id, src){
   const p = products.find(x => x.id === id); if (!cok(p)) return toast("Este item não está disponível.");
   const l = CART.find(x => x.id === id);
   if (l){ if (l.q >= cmax(p)) return toast("Você já colocou todas as unidades disponíveis."); l.q++; } else CART.push({id, q:1});
-  csave(); const b = $("#bagb"); if (b){ b.classList.remove("bump"); void b.offsetWidth; b.classList.add("bump"); } toast("🛍 Adicionado à sacola");
+  csave(); const b = $("#bagb"); if (b && !(window.MO && MO.fly(src, b))){ b.classList.remove("bump"); void b.offsetWidth; b.classList.add("bump"); } toast("🛍 Adicionado à sacola");
 }
 function cartSet(id, d){ const l = CART.find(x => x.id === id), p = products.find(x => x.id === id); if (!l || !p) return; l.q = Math.min(l.q + d, cmax(p)); if (l.q < 1) CART = CART.filter(x => x !== l); csave(); }
 function cartRm(id){ CART = CART.filter(x => x.id !== id); csave(); }
 function bagBtn(){
   const nav = $("#nav"); if (!nav) return; let b = $("#bagb"); const n = cartCount();
-  if (!b){ b = document.createElement("button"); b.id = "bagb"; b.className = "menu-btn"; b.setAttribute("aria-label", "Abrir sacola"); b.onclick = openCart; const mb = $("#mb"); mb ? nav.insertBefore(b, mb) : nav.append(b); }
+  if (!b){ b = document.createElement("button"); b.id = "bagb"; b.className = "menu-btn";  b.onclick = openCart; const mb = $("#mb"); mb ? nav.insertBefore(b, mb) : nav.append(b); }
+  b.setAttribute("aria-label", n ? `Abrir sacola, ${n} ${n === 1 ? "item" : "itens"}` : "Abrir sacola");
   b.innerHTML = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="bagn" ${n ? "" : "hidden"}>${n}</span>`;
 }
 function openCart(){
@@ -2141,6 +2241,232 @@ ${list || "(nenhum produto cadastrado no momento)"}`;
   $i.addEventListener("keydown", e => { if (e.key === "Enter") send($i.value); });
   document.querySelectorAll(".olai-q button").forEach(b => b.onclick = () => send(b.textContent));
   setTimeout(() => $b.classList.remove("pulse"), 6000);
+})();
+
+/* =====================================================================
+   v10 – movimento com GSAP (ScrollTrigger, SplitText e Flip)
+   Personalidade: animado, mas sob controle. Entradas com power3.out (0,45–0,7 s),
+   saídas mais curtas, efeito elástico só no logo, nos selos de desconto e na sacola.
+   Desligado para quem pede menos movimento no sistema e no modo "Efeitos: desligado".
+   ===================================================================== */
+window.MO = (() => {
+  const stub = {scan(){}, refresh(){}, fly(){ return false; }, flipState(){ return null; }, flip(){}, gateOut(g, done){ done(); }};
+  if (!window.gsap || !window.ScrollTrigger) return stub;
+  gsap.registerPlugin(...[ScrollTrigger, window.SplitText, window.Flip].filter(Boolean));
+  gsap.defaults({ease:"power3.out", duration:.5});
+
+  let ctx = null;                         // contexto do gsap.matchMedia (null = sem animação)
+  const on = () => !!ctx && FXMODE !== "off";
+  const fine = () => matchMedia("(hover:hover) and (pointer:fine)").matches;
+  const rich = () => on() && fine() && !isLite();   // efeitos de ponteiro só no computador e fora do modo leve
+  const afterGate = fn => $("#gate") ? addEventListener("olipe:gate", fn, {once:true}) : fn();
+  const CLR = "transform,opacity,visibility,transition";
+  let introSeen = false, hero = null, shines = [], rt = 0;
+  const later = () => { clearTimeout(rt); rt = setTimeout(() => ScrollTrigger.refresh(), 150); };
+
+  /* ---------- topo: título em máscara, textos em cascata, logo com mola ---------- */
+  function intro(h){
+    const h1 = h.querySelector("h1"), orb = h.querySelector(".nv-orb"), logo = h.querySelector(".hero-logo");
+    const rest = [h.querySelector(".sub"), h.querySelector(".hrate"), ...h.querySelectorAll(".facts li"), h.querySelector(".hcta")].filter(Boolean);
+    const st = {el:h, loops:[], triggers:[]};
+    const tl = gsap.timeline({paused:!!$("#gate")});
+    if (!introSeen && window.SplitText){
+      const split = SplitText.create(h1, {type:"words", mask:"words", wordsClass:"hw"});
+      tl.from(split.words, {yPercent:115, duration:.7, stagger:.045}, 0)
+        .from(rest, {y:16, autoAlpha:0, duration:.45, stagger:.05}, .35)
+        .from(orb, {scale:.9, autoAlpha:0, duration:.7}, .1)
+        .from(logo, {scale:.4, rotation:-14, autoAlpha:0, duration:1.2, ease:"elastic.out(1,.55)"}, .3)
+        .add(() => split.revert());
+    } else {
+      // voltando para a vitrine: entrada curta, sem repetir o show
+      tl.from([h1, ...rest], {y:12, autoAlpha:0, duration:.35, stagger:.03}, 0).from(orb, {autoAlpha:0, scale:.96, duration:.4}, 0);
+    }
+    introSeen = true;
+    afterGate(() => tl.play());
+    // vida de fundo: o logo flutua devagar (só no computador). Pausa quando o topo sai da tela.
+    if (rich() && logo){
+      st.loops.push(gsap.to(logo, {y:-10, duration:2.8, ease:"sine.inOut", yoyo:true, repeat:-1, delay:1.4}));
+      st.triggers.push(
+        ScrollTrigger.create({trigger:h, start:"top bottom", end:"bottom top", onToggle:s => st.loops.forEach(t => s.isActive ? t.resume() : t.pause())}),
+        gsap.to(orb, {yPercent:14, ease:"none", scrollTrigger:{trigger:h, start:"top top", end:"bottom top", scrub:.6}}).scrollTrigger
+      );
+    }
+    hero = st;
+  }
+  function dropHero(){
+    if (!hero) return;
+    hero.loops.forEach(t => t.kill()); hero.triggers.forEach(t => t.kill()); hero = null;
+  }
+
+  /* ---------- cards entrando conforme a rolagem (em grupos, com cascata curta) ---------- */
+  function cards(){
+    const fresh = [...document.querySelectorAll("#app .card.tilt:not([data-mo]):not(.sk-card)")];
+    if (!fresh.length) return;
+    made = true;
+    const vis = fresh.filter(c => !c.hidden);
+    fresh.forEach(c => c.dataset.mo = c.hidden ? "1" : "wait");
+    if (!vis.length) return;
+    gsap.set(vis, {autoAlpha:0, y:32, transition:"none"});
+    ScrollTrigger.batch(vis, {start:"top 94%", once:true, interval:.08, batchMax:8, onEnter:els => {
+      els.forEach(c => c.dataset.mo = "1");
+      gsap.to(els, {autoAlpha:1, y:0, duration:.6, stagger:.06, overwrite:true, clearProps:CLR});
+      const ofr = els.map(c => c.querySelector(".ofr")).filter(Boolean);
+      if (ofr.length) gsap.from(ofr, {scale:0, rotation:-16, duration:.55, stagger:.06, delay:.35, ease:"back.out(2.4)", clearProps:"transform"});
+    }}).forEach(t => t.trigger._st = t);
+  }
+  // termina na hora as entradas pendentes (antes de filtrar, ou quando os efeitos são desligados)
+  function settle(root){
+    root.querySelectorAll('.card[data-mo="wait"]').forEach(c => { c._st?.kill(); c.dataset.mo = "1"; gsap.set(c, {clearProps:CLR}); });
+  }
+  function titles(){
+    const hs = [...document.querySelectorAll("#app > section > h2:not([data-mo]), #app > h1:not([data-mo])")];
+    if (!hs.length) return;
+    made = true;
+    hs.forEach(h => h.dataset.mo = 1);
+    gsap.set(hs, {autoAlpha:0, y:16});
+    ScrollTrigger.batch(hs, {start:"top 94%", once:true, onEnter:els => gsap.to(els, {autoAlpha:1, y:0, duration:.5, overwrite:true, clearProps:CLR})});
+  }
+  // nota da loja: aparece e conta de 0 até a média
+  function rating(){
+    document.querySelectorAll(".hrate .storerate:not([data-mo])").forEach(el => {
+      el.dataset.mo = 1;
+      const b = el.querySelector("b"), v = parseFloat(b?.textContent) || 0, o = {v:0};
+      const tl = gsap.timeline({paused:!!$("#gate")});
+      tl.from(el, {autoAlpha:0, y:10, duration:.45})
+        .to(o, {v, duration:1.1, ease:"power2.out", onUpdate:() => { b.textContent = o.v.toFixed(1); }}, 0);
+      afterGate(() => tl.play());
+    });
+  }
+  // brilho passando nos cards "fantasma" enquanto carrega
+  function skeleton(){
+    shines = shines.filter(t => t.targets()[0]?.isConnected || (t.kill(), false));
+    document.querySelectorAll(".sk-sh:not([data-mo])").forEach((s, i) => {
+      s.dataset.mo = 1;
+      shines.push(gsap.fromTo(s, {xPercent:-100, x:0}, {xPercent:100, duration:1.3, ease:"power1.inOut", repeat:-1, repeatDelay:.25, delay:i * .08}));
+    });
+  }
+
+  let made = false;   // só recalcula a rolagem quando entrou algo novo para animar (não a cada aviso ou item voando)
+  function scan(){
+    if (!ctx) return;
+    ScrollTrigger.getAll().forEach(t => t.trigger && !t.trigger.isConnected && t.kill());
+    if (hero && !hero.el.isConnected) dropHero();
+    if (!on()){ settle(document); return; }
+    ctx.add(() => {
+      skeleton();
+      const h = document.querySelector("#app > .nv-hero:not([data-mo])");
+      if (h){ h.dataset.mo = 1; intro(h); made = true; }
+      rating(); titles(); cards();
+    });
+    if (made){ made = false; later(); }
+  }
+
+  /* ---------- ponteiro: card inclina em 3D com reflexo, fruta pula, botão é atraído ---------- */
+  let cur = null, box = null;
+  const q = (el, k, prop, d) => el[k] || (el[k] = gsap.quickTo(el, prop, {duration:d, ease:"power3"}));
+  function enter(c){
+    box = c.getBoundingClientRect();
+    gsap.set(c, {transformPerspective:900});
+    gsap.to(c, {y:-6, duration:.35, overwrite:"auto"});
+    c.classList.add("hot");
+    const img = c.querySelector(".ph img");
+    if (!img) return;
+    if (c.classList.contains("fruit")){
+      // pulinho com achatar e esticar (anticipation + squash & stretch)
+      gsap.timeline({overwrite:"auto"})
+        .to(img, {y:-20, scaleX:.94, scaleY:1.07, duration:.22, ease:"power2.out", transformOrigin:"50% 100%"})
+        .to(img, {y:0, scaleX:1.08, scaleY:.9, duration:.18, ease:"power2.in"})
+        .to(img, {scaleX:1, scaleY:1, duration:.55, ease:"elastic.out(1,.45)"});
+    } else gsap.to(img, {scale:1.06, duration:.6, overwrite:"auto"});
+  }
+  function leave(c){
+    q(c, "_rx", "rotationX", .5)(0); q(c, "_ry", "rotationY", .5)(0);
+    gsap.to(c, {y:0, duration:.5, overwrite:"auto"});
+    c.classList.remove("hot");
+    const img = c.querySelector(".ph img");
+    if (img && !c.classList.contains("fruit")) gsap.to(img, {scale:1, duration:.5, overwrite:"auto"});
+  }
+  addEventListener("pointermove", e => {
+    if (e.pointerType !== "mouse") return;
+    const c = rich() ? e.target.closest?.('.card.tilt[data-mo="1"]') : null;
+    if (c !== cur){ if (cur) leave(cur); cur = c; if (c) enter(c); }
+    if (c && box){
+      const x = (e.clientX - box.left) / box.width, y = (e.clientY - box.top) / box.height;
+      q(c, "_rx", "rotationX", .5)((.5 - y) * 10); q(c, "_ry", "rotationY", .5)((x - .5) * 12);
+      c.style.setProperty("--mx", (x * 100).toFixed(1) + "%"); c.style.setProperty("--my", (y * 100).toFixed(1) + "%");
+    }
+    // botão principal atraído pelo cursor
+    const b = rich() ? e.target.closest?.(".hcta") : null;
+    if (b){ const r = b.getBoundingClientRect(); q(b, "_mx", "x", .4)((e.clientX - r.left - r.width / 2) * .3); q(b, "_my", "y", .4)((e.clientY - r.top - r.height / 2) * .4); }
+  }, {passive:true});
+  addEventListener("pointerout", e => {
+    const b = e.target.closest?.(".hcta");
+    if (b && !b.contains(e.relatedTarget) && b._mx){ gsap.to(b, {x:0, y:0, duration:.7, ease:"elastic.out(1,.4)", overwrite:"auto"}); b._mx = b._my = null; }
+    if (!e.relatedTarget && cur){ leave(cur); cur = null; }
+  }, {passive:true});
+  addEventListener("scroll", () => { if (cur) box = cur.getBoundingClientRect(); }, {passive:true});
+
+  /* ---------- produto voa até a sacola ---------- */
+  function fly(src, bag){
+    if (!on() || !src || !bag) return false;
+    const img = src.closest(".card, .box, .modal")?.querySelector(".ph img, .gal img, img[src]");
+    if (!img || !img.currentSrc || !img.complete) return false;
+    const a = img.getBoundingClientRect(), b = bag.getBoundingClientRect();
+    if (!a.width || !b.width) return false;
+    const s = Math.min(1, 150 / a.width), w = a.width * s, hh = a.height * s;
+    const f = img.cloneNode(); f.className = "fly"; f.alt = ""; f.removeAttribute("loading"); f.setAttribute("aria-hidden", "true");
+    Object.assign(f.style, {left:a.left + (a.width - w) / 2 + "px", top:a.top + (a.height - hh) / 2 + "px", width:w + "px", height:hh + "px"});
+    document.body.append(f);
+    const dx = b.left + b.width / 2 - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2);
+    gsap.timeline({onComplete:() => { f.remove(); pop(bag); }})
+      .from(f, {scale:.7, autoAlpha:0, duration:.16, ease:"power2.out"})
+      .to(f, {x:dx, duration:.7, ease:"power1.inOut"}, .16)
+      .to(f, {y:dy, duration:.7, ease:"back.in(1.5)"}, .16)
+      .to(f, {scale:.14, rotation:18, duration:.7, ease:"power2.in"}, .16)
+      .to(f, {autoAlpha:0, duration:.12}, .76);
+    return true;
+  }
+  function pop(bag){
+    gsap.fromTo(bag, {scale:.78}, {scale:1, duration:.8, ease:"elastic.out(1.1,.4)", clearProps:"transform"});
+    const n = bag.querySelector(".bagn");
+    if (n) gsap.fromTo(n, {scale:0}, {scale:1, duration:.5, delay:.06, ease:"back.out(3)", clearProps:"transform"});
+  }
+
+  /* ---------- filtros da loja: os cards deslizam para o novo lugar ---------- */
+  function flipState(el){
+    if (!on() || !window.Flip) return null;
+    settle(el);
+    return Flip.getState(el.querySelectorAll(".card[data-id]"));
+  }
+  function flip(state){
+    Flip.from(state, {duration:.55, ease:"power3.inOut", absoluteOnLeave:true, scale:false,
+      onEnter:els => gsap.fromTo(els, {autoAlpha:0, scale:.88}, {autoAlpha:1, scale:1, duration:.45, delay:.12, clearProps:"transform"}),
+      onLeave:els => gsap.to(els, {autoAlpha:0, scale:.88, duration:.25, ease:"power2.in"}),
+      onComplete:later});
+  }
+
+  /* ---------- aviso de regras saindo ---------- */
+  function gateOut(g, done){
+    if (!on()) return done();
+    const box = g.querySelector(".gate-box") || g.firstElementChild;
+    gsap.timeline({onComplete:done})
+      .to(box, {y:24, scale:.97, autoAlpha:0, duration:.28, ease:"power2.in"})
+      .to(g, {autoAlpha:0, duration:.3, ease:"power1.in"}, .08);
+  }
+
+  function refresh(){
+    if (!on()){ settle(document); hero?.loops.forEach(t => t.pause()); }
+    else { hero?.loops.forEach(t => t.resume()); scan(); }
+  }
+
+  gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", c => {
+    ctx = c; scan();
+    return () => { ctx = null; dropHero(); };
+  });
+  watch(scan);
+  document.fonts?.ready.then(later);
+  addEventListener("load", later);
+  return {scan, refresh, fly, flipState, flip, gateOut};
 })();
 </script>
 </body>

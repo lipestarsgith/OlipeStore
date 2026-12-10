@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<!-- Prévia do link da OlipeStore (og:image, 1200 × 630). Tudo no centro para sobreviver ao recorte quadrado do WhatsApp.
+     Gerar: node <skill site-agencia>/scripts/renderizar-html.mjs publicar/og-image.html - og-image.jpg 1200 630
+     No index.html, troque o ?v= de og-image.jpg quando a imagem mudar (o WhatsApp guarda a prévia antiga).
+     Só informação que não envelhece: nada de preço, desconto ou nota. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=Barlow:wght@600&display=block">
+<style>
+  :root { --fundo: #060d1f; --texto: #eef3ff; --suave: #93a6c8; --azul: #3b8cff; --amarelo: #ffc928; }
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1200px; height: 630px; overflow: hidden; background: var(--fundo); color: var(--texto); font-family: "Barlow", "Segoe UI", Arial, sans-serif; }
+  .centro { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .logo { width: 250px; height: 250px; object-fit: contain; }
+  .titulo { margin-top: 18px; font: 800 72px/1.02 "Barlow Condensed", "Arial Narrow", sans-serif; }
+  .titulo span { display: block; color: var(--azul); }
+  .barra { width: 120px; height: 5px; margin-top: 26px; border-radius: 3px; background: var(--amarelo); }
+  .fatos { margin-top: 24px; font-size: 27px; font-weight: 600; color: var(--suave); }
+  .fatos b { color: var(--texto); font-weight: 600; }
+</style></head>
+<body>
+  <div class="centro">
+    <img class="logo" src="../logo.png" alt="">
+    <p class="titulo">Contas e frutas de Blox Fruits <span>prontas para jogar</span></p>
+    <div class="barra" aria-hidden="true"></div>
+    <p class="fatos"><b>Pix</b> · entrega em até <b>24 h</b> · atendimento das <b>6h à 0h</b></p>
+  </div>
+</body></html>
